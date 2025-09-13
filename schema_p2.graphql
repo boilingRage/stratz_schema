@@ -1,0 +1,2996 @@
+
+  """
+  Returns the last 12 days by day showing the amount of matches and the amount of wins by hero id.
+  """
+  winDay(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketIds: [RankBracket]
+
+    """
+    An array of game mode ids to include in this query, excluding all results that do not include one of these game modes.
+    """
+    gameModeIds: [GameModeEnumType]
+
+    """
+    Only used when doing matchesGroupBy endpoint.  This is how the data will be grouped and makes your return Id field.
+    """
+    groupBy: FilterHeroWinRequestGroupBy
+
+    """
+    An array of hero ids to include in this query, excluding all results that do not include one of these heroes.
+    """
+    heroIds: [Short]
+
+    """
+    An array of positions ids (enum MatchPlayerPositionType) to include in this
+    query, excluding all results that do not include one of these lanes.
+    """
+    positionIds: [MatchPlayerPositionType]
+
+    """
+    An array of region ids to include in this query, excluding all results that do not include one of these regions.
+    """
+    regionIds: [BasicRegionType]
+
+    """
+    The amount of data to skip before collecting your query. This is useful for Paging.
+    """
+    skip: Int
+
+    """
+    The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+    """
+    take: Int
+  ): [HeroWinDayType]
+
+  """
+  Returns the data by game version showing the amount of matches and the amount of wins by hero id.
+  """
+  winGameVersion(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketIds: [RankBracket]
+
+    """
+    An array of game mode ids to include in this query, excluding all results that do not include one of these game modes.
+    """
+    gameModeIds: [GameModeEnumType]
+
+    """
+    Only used when doing matchesGroupBy endpoint.  This is how the data will be grouped and makes your return Id field.
+    """
+    groupBy: FilterHeroWinRequestGroupBy
+
+    """
+    An array of hero ids to include in this query, excluding all results that do not include one of these heroes.
+    """
+    heroIds: [Short]
+
+    """
+    An array of positions ids (enum MatchPlayerPositionType) to include in this
+    query, excluding all results that do not include one of these lanes.
+    """
+    positionIds: [MatchPlayerPositionType]
+
+    """
+    An array of region ids to include in this query, excluding all results that do not include one of these regions.
+    """
+    regionIds: [BasicRegionType]
+
+    """
+    The amount of data to skip before collecting your query. This is useful for Paging.
+    """
+    skip: Int
+
+    """
+    The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+    """
+    take: Int
+  ): [HeroWinGameVersionType]
+
+  """
+  Returns the last 12 hours by hour showing the amount of matches and the amount of wins by hero id.
+  """
+  winHour(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketIds: [RankBracket]
+
+    """
+    An array of game mode ids to include in this query, excluding all results that do not include one of these game modes.
+    """
+    gameModeIds: [GameModeEnumType]
+
+    """
+    Only used when doing matchesGroupBy endpoint.  This is how the data will be grouped and makes your return Id field.
+    """
+    groupBy: FilterHeroWinRequestGroupBy
+
+    """
+    An array of hero ids to include in this query, excluding all results that do not include one of these heroes.
+    """
+    heroIds: [Short]
+
+    """
+    An array of positions ids (enum MatchPlayerPositionType) to include in this
+    query, excluding all results that do not include one of these lanes.
+    """
+    positionIds: [MatchPlayerPositionType]
+
+    """
+    An array of region ids to include in this query, excluding all results that do not include one of these regions.
+    """
+    regionIds: [BasicRegionType]
+
+    """
+    The amount of data to skip before collecting your query. This is useful for Paging.
+    """
+    skip: Int
+
+    """
+    The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+    """
+    take: Int
+  ): [HeroWinHourType]
+
+  """
+  Returns the data by month showing the amount of matches and the amount of wins by hero id.
+  """
+  winMonth(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketIds: [RankBracket]
+
+    """
+    An array of game mode ids to include in this query, excluding all results that do not include one of these game modes.
+    """
+    gameModeIds: [GameModeEnumType]
+
+    """
+    Only used when doing matchesGroupBy endpoint.  This is how the data will be grouped and makes your return Id field.
+    """
+    groupBy: FilterHeroWinRequestGroupBy
+
+    """
+    An array of hero ids to include in this query, excluding all results that do not include one of these heroes.
+    """
+    heroIds: [Short]
+
+    """
+    An array of positions ids (enum MatchPlayerPositionType) to include in this
+    query, excluding all results that do not include one of these lanes.
+    """
+    positionIds: [MatchPlayerPositionType]
+
+    """
+    An array of region ids to include in this query, excluding all results that do not include one of these regions.
+    """
+    regionIds: [BasicRegionType]
+
+    """
+    The amount of data to skip before collecting your query. This is useful for Paging.
+    """
+    skip: Int
+
+    """
+    The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+    """
+    take: Int
+  ): [HeroWinMonthType]
+
+  """
+  Returns the last 12 weeks by week showing the amount of matches and the amount of wins by hero id.
+  """
+  winWeek(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketIds: [RankBracket]
+
+    """
+    An array of game mode ids to include in this query, excluding all results that do not include one of these game modes.
+    """
+    gameModeIds: [GameModeEnumType]
+
+    """
+    Only used when doing matchesGroupBy endpoint.  This is how the data will be grouped and makes your return Id field.
+    """
+    groupBy: FilterHeroWinRequestGroupBy
+
+    """
+    An array of hero ids to include in this query, excluding all results that do not include one of these heroes.
+    """
+    heroIds: [Short]
+
+    """
+    An array of positions ids (enum MatchPlayerPositionType) to include in this
+    query, excluding all results that do not include one of these lanes.
+    """
+    positionIds: [MatchPlayerPositionType]
+
+    """
+    An array of region ids to include in this query, excluding all results that do not include one of these regions.
+    """
+    regionIds: [BasicRegionType]
+
+    """
+    The amount of data to skip before collecting your query. This is useful for Paging.
+    """
+    skip: Int
+
+    """
+    The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+    """
+    take: Int
+  ): [HeroWinWeekType]
+}
+
+type HeroStatType {
+  agilityBase: Float
+  agilityGain: Float
+  attackAcquisitionRange: Float
+  attackAnimationPoint: Float
+  attackRange: Float
+  attackRate: Float
+  attackType: String
+  cMEnabled: Boolean
+  complexity: Byte
+  enabled: Boolean
+  heroUnlockOrder: Float
+  hpBarOffset: Float
+  hpRegen: Float
+  intelligenceBase: Float
+  intelligenceGain: Float
+  moveSpeed: Float
+  moveTurnRate: Float
+  mpRegen: Float
+  newPlayerEnabled: Boolean
+  primaryAttribute: String
+  primaryAttributeEnum: HeroPrimaryAttributeType
+  startingArmor: Float
+  startingDamageMax: Float
+  startingDamageMin: Float
+  startingMagicArmor: Float
+  strengthBase: Float
+  strengthGain: Float
+  team: Boolean
+  visionDaytimeRange: Float
+  visionNighttimeRange: Float
+}
+
+type HeroTalentType {
+  abilityId: Short
+  slot: Byte
+}
+
+type HeroType {
+  abilities: [HeroAbilityType]
+  aliases: [String]
+  displayName: String
+  facets: [HeroFacetType]
+  gameVersionId: Short
+  id: Short
+  language: HeroLanguageType
+  name: String
+  roles: [HeroRoleType]
+  shortName: String
+  stats: HeroStatType
+  talents: [HeroTalentType]
+}
+
+type HeroWinDayType {
+  day: Long!
+  heroId: Short!
+  matchCount: Int!
+  winCount: Int!
+}
+
+type HeroWinGameVersionType {
+  durationMinute: Byte!
+  gameVersionId: Short!
+  heroId: Short!
+  matchCount: Int!
+  winCount: Int!
+}
+
+type HeroWinHourType {
+  heroId: Short!
+  hour: Long!
+  matchCount: Int!
+  winCount: Int!
+}
+
+type HeroWinMonthType {
+  durationMinute: Byte!
+  heroId: Short!
+  matchCount: Int!
+  month: Long!
+  winCount: Int!
+}
+
+type HeroWinWeekType {
+  durationMinute: Byte!
+  heroId: Short!
+  matchCount: Int!
+  week: Long!
+  winCount: Int!
+}
+
+type HomepageHeroDryadType {
+  bracketBasicIds: RankBracketBasicEnum
+  comparisonHeroBaseWinRate: Decimal
+  comparisonHeroId: Short
+  mainHeroId: Short
+  matchCount: Long
+  synergy: Decimal
+  winCount: Long
+  winsAverage: Decimal
+}
+
+type HomepageHeroSynergyType {
+  heroDryads: [HomepageHeroDryadType]
+  mainHeroBaseWinRate: Decimal
+  mainHeroId: Short
+}
+
+type ImpGeneratorMatchPlayerType {
+  events: [[ImpGeneratorPlayerEventType]]
+  impValues: [[Int]]
+  winChance: [Float]
+  winRateByPlayerMinuteValues: [[Float]]
+}
+
+input ImpGeneratorPlayerEventRequestType {
+  assists: UShort!
+  cs: UShort!
+  damageReceived: Int!
+  deaths: UShort!
+  dn: UShort!
+  healingAllies: Int!
+  kills: UShort!
+  level: Byte!
+  magicalDamage: Int!
+  neutrals: Int!
+  physicalDamage: Int!
+  pureDamage: Int!
+  runePower: Int!
+  time: Byte!
+}
+
+type ImpGeneratorPlayerEventType {
+  assists: UShort
+  cs: UShort
+  damageReceived: Int
+  deaths: UShort
+  dn: UShort
+  healingAllies: Int
+  kills: UShort
+  level: Byte
+  magicalDamage: Int
+  neutrals: Int
+  physicalDamage: Int
+  pureDamage: Int
+  runePower: Int
+  time: Byte
+}
+
+input ImpGeneratorPlayerRequestType {
+  bracket: RankBracket!
+  events: [ImpGeneratorPlayerEventRequestType]!
+  heroId: Short!
+  position: MatchPlayerPositionType!
+}
+
+type ImpGeneratorPlayerType {
+  events: [ImpGeneratorPlayerEventType]
+  impValues: [[Int]]
+  winChance: [Float]
+  winRateByPlayerMinuteValues: [[Float]]
+}
+
+input ImpGeneratorRequestType {
+  bans: [Short]!
+  isTurbo: Boolean!
+  players: [ImpGeneratorPlayerRequestType]!
+}
+
+input ImportPickBanType {
+  heroId: Short
+  isPick: Boolean
+  isRadiant: Boolean
+  order: Byte
+  playerSlot: Byte
+  time: Byte
+  wasBannedSuccessfully: Boolean
+}
+
+type ImpQuery {
+  """
+  Returns details about all players in a specific match and details regarding Imp
+  """
+  matchGenerator(
+    """
+    The id of the Dota match to include in this query, excluding all results that do not include this id.
+    """
+    matchId: Long!
+  ): ImpGeneratorMatchPlayerType
+
+  """
+  Returns details about a specific player in a game with certains events.
+  """
+  playerGenerator(request: ImpGeneratorRequestType!): ImpGeneratorPlayerType
+}
+
+type InventoryObjectType {
+  charges: Int
+  itemId: Short
+  secondaryCharges: Int
+}
+
+type InventoryType {
+  backPack0: InventoryObjectType
+  backPack1: InventoryObjectType
+  backPack2: InventoryObjectType
+  item0: InventoryObjectType
+  item1: InventoryObjectType
+  item2: InventoryObjectType
+  item3: InventoryObjectType
+  item4: InventoryObjectType
+  item5: InventoryObjectType
+  neutral0: InventoryObjectType
+  teleport0: InventoryObjectType
+  time: Int!
+}
+
+type IpGeoLookupType {
+  as: String
+  asName: String
+  city: String
+  continent: String
+  continentCode: String
+  country: String
+  countryCode: String
+  currency: String
+  district: String
+  hosting: Boolean
+  isp: String
+  lat: Float
+  lon: Float
+  mobile: Boolean
+  offset: Int
+  org: String
+  proxy: Boolean
+  query: String!
+  region: String
+  regionName: String
+  status: String!
+  timezone: String
+  zip: String
+}
+
+type ItemAttributeType {
+  name: String
+  value: String
+}
+
+type ItemComponentType {
+  componentId: Short
+  index: Byte
+}
+
+type ItemLanguageType {
+  attributes: [String]
+  description: String
+  displayName: String
+  lore: [String]
+  notes: [String]
+}
+
+type ItemPurchaseType {
+  itemId: Short
+  time: Int!
+}
+
+type ItemStatType {
+  aliases: String
+  behavior: Long
+  castPoint: [Float]
+  castRange: [Int]
+  channelTime: [Float]
+  cost: Int
+  fightRecapLevel: Byte
+  initialCharges: Short
+  initialStock: Short
+  initialStockTime: Short
+  isAlertable: Boolean
+  isDisplayCharges: Boolean
+  isDroppable: Boolean
+  isHideCharges: Boolean
+  isPermanent: Boolean
+  isPurchasable: Boolean
+  isRecipe: Boolean
+  isRequiresCharges: Boolean
+  isSellable: Boolean
+  isSideShop: Boolean
+  isStackable: Boolean
+  isSupport: Boolean
+  isTempestDoubleClonable: Boolean
+  itemResult: Short
+  manaCost: [Float]
+  needsComponents: Boolean
+  neutralItemDropTime: Short
+  neutralItemTier: NeutralItemTierEnum
+  quality: String
+  sharedCooldown: String
+  shopTags: String
+  stockMax: Short
+  stockTime: Int
+  unitTargetFlags: Long
+  unitTargetTeam: Long
+  unitTargetType: Long
+  upgradeItem: Short
+  upgradeRecipe: Short
+}
+
+type ItemType {
+  attributes: [ItemAttributeType]
+  components: [ItemComponentType]
+  displayName: String
+  id: Short
+  image: String
+  isSupportFullItem: Boolean
+  language: ItemLanguageType
+  name: String
+  shortName: String
+  stat: ItemStatType
+}
+
+type ItemUsedEventType {
+  attacker: Short
+  itemId: Short
+  target: Short
+  time: Int!
+}
+
+type KillDetailType {
+  assist: [Int]
+  attacker: Short
+  byAbility: Short
+  byItem: Short
+  gold: Int
+  isFromIllusion: Boolean
+  isGank: Boolean
+  isInvisible: Boolean
+  isRuneEffected: Boolean
+  isSmoke: Boolean
+  isSolo: Boolean
+  isTpRecently: Boolean
+  positionX: Int
+  positionY: Int
+  target: Short
+  time: Int!
+  xp: Int
+}
+
+enum LaneOutcomeEnums {
+  TIE
+  RADIANT_VICTORY
+  RADIANT_STOMP
+  DIRE_VICTORY
+  DIRE_STOMP
+}
+
+enum LanguageEnum {
+  ENGLISH
+  BRAZILIAN
+  BULGARIAN
+  CZECH
+  DANISH
+  DUTCH
+  FINNISH
+  FRENCH
+  GERMAN
+  GREEK
+  HUNGARIAN
+  ITALIAN
+  JAPANESE
+  KOREAN
+  KOREANA
+  NORWEGIAN
+  POLISH
+  PORTUGUESE
+  ROMANIAN
+  RUSSIAN
+  S_CHINESE
+  SPANISH
+  SWEDISH
+  T_CHINESE
+  THAI
+  TURKISH
+  UKRAINIAN
+}
+
+type LanguageType {
+  displaLanguageNameyName: String
+  id: Byte!
+  languageCode: String
+}
+
+type LastHitDetailType {
+  attacker: Short
+  byAbility: Short
+  byItem: Short
+  gold: Int
+  isAncient: Boolean
+  isCreep: Boolean
+  isFromIllusion: Boolean
+  isNeutral: Boolean
+  mapLocation: MapLocationEnums
+  npcId: Short
+  positionX: Int
+  positionY: Int
+  time: Int!
+  xp: Int
+}
+
+enum LeaderboardDivision {
+  AMERICAS
+  SE_ASIA
+  EUROPE
+  CHINA
+}
+
+type LeaderboardQuery {
+  """Gets the current leaderboard for Battle Pass levels."""
+  battlePass(
+    countryCode: String
+
+    """The Event Id Assigned by Valve.  22 is TI8, 25 is TI9."""
+    eventId: Byte
+    levels: [Int]
+  ): PlayerBattlePassResponseType
+
+  """Gets the current leaderboard for Battle Pass levels."""
+  battlePassGroupBy(
+    countryCode: String
+
+    """The Event Id Assigned by Valve.  22 is TI8, 25 is TI9."""
+    eventId: Byte
+
+    """The Event Id Assigned by Valve.  22 is TI8, 25 is TI9."""
+    groupBy: PlayerBattlePassGroupByEnum!
+    playerCountAt: Int!
+  ): [PlayerBattlePassGroupByType]
+
+  """Gets the current leaderboard for all coaches by level."""
+  coaching(levels: [Int]): PlayerCoachingLeaderboardResponseType
+
+  """
+  Gets the players of Dota which have DotaPlus and have a high level hero.
+  """
+  dotaPlus(
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    heroId: Short
+
+    """Only returns players of this level."""
+    level: Byte
+
+    """
+    Id representing how to order the dota plus leader board. Accepted values are
+    Recent = 0 (Shows the most recent awards given) and Level = 1 (shows by the
+    highest level first)
+    """
+    orderBy: FilterLeaderboardOrder
+
+    """
+    The amount of data to skip before collecting your query. This is useful for Paging.
+    """
+    skip: Int
+
+    """
+    The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+    """
+    take: Int
+  ): PlayerHeroDotaPlusLeaderboardRankResponseType
+
+  """Gets the top player of DotaPlus order by Level and Time Achived."""
+  dotaPlusTopLevels: [HeroDotaPlusLeaderboardRankTopType]
+
+  """Show amount of active and expired DotaPlus users by Week"""
+  dotaPlusWeek: [DotaPlusWeekType]
+
+  """Gets the current leaderboard for all guilds by points."""
+  guild(request: FilterLeaderboardGuildRequestType): [GuildType]
+
+  """
+  Gets the current leaderboard for all players by a specific Hero, order by IMP.
+  """
+  hero(request: FilterLeaderboardHeroRequestType): [PlayerLeaderBoardByHeroType]
+
+  """Returns the list of the current season leaderboard."""
+  season(request: FilterSeasonLeaderboardRequestType): SteamAccountSeasonActiveLeaderboardType
+}
+
+type LeagueBattlePassType {
+  average: Int
+  count: Int
+}
+
+type LeagueDpcPositionStatObjectType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgKills: Float
+  matchCount: Int
+  position: MatchPlayerPositionType
+}
+
+input LeagueMatchesRequestType {
+  """
+  An array of award ids to include in this query, excluding all results that do
+  not include one of these awards. The player award types include MVP (1), Top
+  Core (2), and Top Support (3).
+  """
+  awardIds: [Int]
+
+  """
+  The end DateTime of the Dota match(es) to include in this query, represented in unix seconds.
+  """
+  endDateTime: Long
+
+  """
+  An array of game mode ids to include in this query, excluding all results that do not include one of these game modes.
+  """
+  gameModeIds: [Byte]
+
+  """
+  An array of game version ids to include in this query, excluding all results
+  that do not include one of these game versions.
+  """
+  gameVersionIds: [Int]
+
+  """
+  STRATZ gives 3 players in each game an award for playing well. MVP, Top Core,
+  Top Support (enum MatchPlayerAwardType). If you include a query of
+  'steamAccountId' then it will require that player to have gotten at least 1 of
+  these awards for each match result.
+  """
+  hasAward: Boolean
+
+  """
+  An array of hero ids to include in this query, excluding all results that do not include one of these heroes.
+  """
+  heroIds: [Short]
+
+  """
+  Whether STRATZ has yet parsed the data of the match or not, represented in a boolean.
+  """
+  isParsed: Boolean
+
+  """Include all matches that are party games, excluding all others."""
+  isParty: Boolean
+
+  """
+  STRATZ applys an formula to determine if a game is considered 'real'. We
+  attempt to detect AFKers, leavers, feeders, etc. 'IsStats' will return matches
+  that do not include any of these poor quality matches.
+  """
+  isStats: Boolean
+
+  """
+  An array of lane ids (enum MatchLaneType) to include in this query, excluding
+  all results that do not include one of these lanes. Roaming = 0, SafeLane = 1,
+  Midlane = 2, Offlane = 3, Jungle = 4
+  """
+  laneIds: [Int]
+
+  """
+  An array of stage type ids to include in this query, excluding all results that do not include one of these stage types.
+  """
+  leagueStageTypeIds: [LeagueStage]
+
+  """
+  An array of lobby type ids to include in this query, excluding all results that do not include one of these lobby types.
+  """
+  lobbyTypeIds: [Byte]
+
+  """An array of Dota match ids to include in this query."""
+  matchIds: [Long]
+
+  """
+  An array of positions ids (enum MatchPlayerPositionType) to include in this
+  query, excluding all results that do not include one of these lanes.
+  """
+  positionIds: [MatchPlayerPositionType]
+
+  """
+  An array of rank ids to include in this query, excluding all results that do
+  not include one of these ranks. The value ranges from 0-80 with 0 being
+  unknown MMR and 1-80 is low to high MMR brackets. Example: 74 is Divine with 4 Stars.
+  """
+  rankIds: [Int]
+
+  """
+  An array of region ids to include in this query, excluding all results that do not include one of these regions.
+  """
+  regionIds: [Int]
+
+  """
+  An array of role ids (enum MatchPlayerRoleType) to include in this query,
+  excluding all results that do not include one of these roles. Core = 0, Light
+  Support = 1, Hard Support = 2
+  """
+  roleIds: [Int]
+
+  """
+  A series id to include in this query, excluding all results that do not have this series id.
+  """
+  seriesId: Long
+
+  """
+  The amount of matches to skip before collecting your query. Hint: Paging
+  """
+  skip: Int!
+
+  """
+  The start DateTime of the Dota match(es) to include in this query, represented in unix seconds.
+  """
+  startDateTime: Long
+
+  """
+  The steam account id to include in this query, excluding all results that do not have this steam account id.
+  """
+  steamAccountId: Long
+
+  """The amount of matches to have returned in your query. Max : """
+  take: Int!
+
+  """
+  A team id to include in this query, excluding all results that do not have this team id.
+  """
+  teamId: Int
+
+  """
+  An array of hero ids found on your team to include in this query, excluding
+  all results that do not include one of these heroes found on your team.
+  """
+  withFriendHeroIds: [Int]
+
+  """
+  An array of steam account ids found on your team to include in this query,
+  excluding all results that do not include one of these steam accounts found on your team.
+  """
+  withFriendSteamAccountIds: [Long]
+}
+
+type LeagueMetaDetailType {
+  banCount: Int
+  banRate: Decimal
+  heroId: Short
+  lossCount: Int
+  pickCount: Int
+  pickRate: Decimal
+  winCount: Int
+  winRate: Decimal
+}
+
+type LeagueMetaType {
+  bestRecord: LeagueMetaDetailType
+  league: LeagueType
+  leagueId: Int
+  missingMatchCount: Int
+  mostBanned: LeagueMetaDetailType
+  mostPicked: LeagueMetaDetailType
+  totalMatchCount: Int
+}
+
+enum LeagueNodeDefaultGroupEnum {
+  INVALID
+  BEST_OF_ONE
+  BEST_OF_THREE
+  BEST_OF_FIVE
+  BEST_OF_TWO
+}
+
+type LeagueNodeGroupType {
+  advancingNodeGroupId: Short
+  advancingTeamCount: Byte
+  defaultNodeType: LeagueNodeDefaultGroupEnum
+  eliminationDPCPoints: Int
+  endDate: Long
+  id: Short
+  isCompleted: Boolean
+  isFinalGroup: Boolean
+  isTieBreaker: Boolean
+  maxRounds: Byte
+  name: String
+  nodeGroupType: LeagueNodeGroupTypeEnum
+  nodes: [LeagueNodeType]
+  parentNodeGroupId: Short
+  phase: Byte
+  region: Byte
+  round: Byte
+  secondaryAdvancingNodeGroupId: Short
+  secondaryAdvancingTeamCount: Byte
+  startDate: Long
+  teamCount: Byte
+  tertiaryAdvancingNodeGroupId: Short
+  tertiaryAdvancingTeamCount: Byte
+}
+
+enum LeagueNodeGroupTypeEnum {
+  INVALID
+  ORGANIZATIONAL
+  ROUND_ROBIN
+  SWISS
+  BRACKET_SINGLE
+  BRACKET_DOUBLE_SEED_LOSER
+  BRACKET_DOUBLE_ALL_WINNER
+  SHOWMATCH
+  GSL
+  PLACEMENT
+}
+
+type LeagueNodeType {
+  actualTime: Long
+  hasStarted: Boolean
+  id: Short
+  isCompleted: Boolean
+  losingNodeId: Short
+  matches: [MatchType]
+  name: String
+  nodeGroupId: Short
+  nodeType: LeagueNodeDefaultGroupEnum
+  scheduledTime: Long
+  seriesId: Long
+  streamIds: [Int]
+  streams: [LeagueStreamType]
+  teamOne: TeamType
+  teamOneId: Int
+  teamOneWins: Byte
+  teamTwo: TeamType
+  teamTwoId: Int
+  teamTwoWins: Byte
+  winningNodeId: Short
+}
+
+type LeaguePrizePoolPercentageType {
+  index: Byte
+  leagueId: Int
+  percentage: Int
+}
+
+enum LeagueRegion {
+  UNSET
+  NA
+  SA
+  EUROPE
+  CIS
+  CHINA
+  SEA
+}
+
+type LeagueRegisteredPlayerType {
+  league: LeagueType
+  leagueId: Int
+  radiantTeam: TeamType
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+  teamId: Int
+}
+
+input LeagueRequestType {
+  """
+  Determine to End value of finding a League Between two specific datetimes.
+  """
+  betweenEndDateTime: Long
+
+  """
+  Determine to Start value of finding a League Between two specific datetimes.
+  """
+  betweenStartDateTime: Long
+
+  """If a league is set to end before this time."""
+  endDateTime: Long
+
+  """Whether a league has live matches or not, represented in a boolean."""
+  hasLiveMatches: Boolean
+
+  """Whether a league has started or not, represented in a boolean."""
+  isFutureLeague: Boolean
+
+  """Whether a league has ended or not, represented in a boolean."""
+  leagueEnded: Boolean
+
+  """
+  A league id to include in this query, excluding all results that do not have this league id.
+  """
+  leagueId: Int
+
+  """
+  An array of league ids to include in this query, excluding all results that do not include one of these leagues.
+  """
+  leagueIds: [Int]
+
+  """The id to order the results by in this query."""
+  orderBy: FilterOrderBy
+
+  """Whether an image is required or not, represented in a boolean."""
+  requireImage: Boolean
+
+  """Whether a prize pool is required or not, represented in a boolean."""
+  requirePrizePool: Boolean
+
+  """
+  Whether a start and end date is required or not, represented in a boolean.
+  """
+  requireStartAndEndDates: Boolean
+
+  """
+  The amount of data to skip before collecting your query. This is useful for Paging.
+  """
+  skip: Int
+
+  """If a league is set to start after this time."""
+  startDateTime: Long
+
+  """
+  The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+  """
+  take: Int
+
+  """
+  An array of tier ids to include in this query, excluding all results that do not include one of these tiers.
+  """
+  tiers: [LeagueTier]
+}
+
+enum LeagueStage {
+  OPEN_QUALIFERS
+  CLOSED_QUALIFERS
+  CHAMPIONS_QUALIFERS
+  GROUP_STAGE
+  MAIN_EVENT
+}
+
+type LeagueStatType {
+  averageMatchDurationSeconds: Int
+  matchCount: Int
+  radiantWinMatchCount: Int
+}
+
+type LeagueStreamType {
+  broadcastProvider: Byte
+  id: Int
+  languageId: LanguageEnum
+  name: String
+  streamUrl: String
+  vodUrl: String
+}
+
+type LeagueTableHeroLanesObjectType {
+  id: Byte
+  matchCount: Int!
+  matchWins: Int!
+}
+
+type LeagueTableHeroOverviewType {
+  banCount: Int!
+  banPhaseOne: Int!
+  banPhaseThree: Int!
+  banPhaseTwo: Int!
+  matchCount: Int!
+  matchWins: Int!
+  pickPhaseOne: Int!
+  pickPhaseThree: Int!
+  pickPhaseTwo: Int!
+}
+
+type LeagueTableHeroPlayersObjectType {
+  assists: Float!
+  cs: Float!
+  deaths: Float!
+  gpm: Float!
+  heal: Float!
+  heroDamage: Float!
+  imp: Float!
+  killContribution: Float!
+  kills: Float!
+  matchCount: Int!
+  matchWins: Int!
+  steamId: Long!
+  towerDamage: Float!
+  xpm: Float!
+}
+
+type LeagueTableHeroStatsType {
+  assists: Float!
+  cs: Float!
+  deaths: Float!
+  gpm: Float!
+  heal: Float!
+  heroDamage: Float!
+  killContribution: Float!
+  kills: Float!
+  towerDamage: Float!
+  xpm: Float!
+}
+
+type LeagueTableHeroType {
+  heroes: [LeagueTableHeroPlayersObjectType]
+  heroId: Short
+  lanes: [LeagueTableHeroLanesObjectType]
+  overview: LeagueTableHeroOverviewType
+  stats: LeagueTableHeroStatsType
+}
+
+type LeagueTablePlayerHeroesObjectType {
+  heroId: Int!
+  imp: Int!
+  matchCount: Int!
+  matchWins: Int!
+}
+
+type LeagueTablePlayerLanesObjectType {
+  id: Byte
+  matchCount: Int!
+  matchWins: Int!
+}
+
+type LeagueTablePlayerOverviewType {
+  earnings: Float
+  imp: Int!
+  matchCount: Int!
+  matchWins: Int!
+  points: Float
+  seriesCount: Int!
+  seriesWins: Int!
+}
+
+type LeagueTablePlayerStatsType {
+  assists: Float!
+  cs: Float!
+  deaths: Float!
+  gpm: Float!
+  heal: Float!
+  heroDamage: Float!
+  killContribution: Float!
+  kills: Float!
+  towerDamage: Float!
+  xpm: Float!
+}
+
+type LeagueTablePlayerType {
+  heroes: [LeagueTablePlayerHeroesObjectType]
+  lanes: [LeagueTablePlayerLanesObjectType]
+  overview: LeagueTablePlayerOverviewType
+  stats: LeagueTablePlayerStatsType
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+}
+
+type LeagueTableTeamHeroesObjectType {
+  banCount: Int
+  heroId: Int!
+  imp: Decimal
+  matchCount: Int!
+  matchWins: Int!
+}
+
+type LeagueTableTeamLanesObjectType {
+  id: Byte
+  matchCount: Int!
+  matchWins: Int!
+}
+
+type LeagueTableTeamOverviewType {
+  earnings: Float
+  matchCount: Int!
+  matchWins: Int!
+  points: Float
+  seriesCount: Int!
+  seriesDraws: Int!
+  seriesWins: Int!
+  tmp: Float
+}
+
+type LeagueTableTeamStatsType {
+  assists: Float!
+  cs: Float!
+  deaths: Float!
+  duration: Float!
+  gpm: Float!
+  heal: Float!
+  heroDamage: Float!
+  kills: Float!
+  towerDamage: Float!
+  xpm: Float!
+}
+
+type LeagueTableTeamType {
+  heroes: [LeagueTableTeamHeroesObjectType]
+  lanes: [LeagueTableTeamLanesObjectType]
+  members: [LeagueRegisteredPlayerType]
+  overview: LeagueTableTeamOverviewType
+  stats: LeagueTableTeamStatsType
+  team: TeamType
+  teamId: Int
+}
+
+type LeagueTableType {
+  leagueId: Int!
+  tableHeroes: [LeagueTableHeroType]
+  tablePlayers: [LeagueTablePlayerType]
+  tableTeams: [LeagueTableTeamType]
+}
+
+enum LeagueTier {
+  UNSET
+  AMATEUR
+  PROFESSIONAL
+  MINOR
+  MAJOR
+  INTERNATIONAL
+  DPC_QUALIFIER
+  DPC_LEAGUE_QUALIFIER
+  DPC_LEAGUE
+  DPC_LEAGUE_FINALS
+}
+
+type LeagueType {
+  banner: String
+  basePrizePool: Int
+  battlePass: LeagueBattlePassType
+  country: String
+  description: String
+  displayName: String
+  endDateTime: Long
+  freeToSpectate: Boolean
+  hasLiveMatches: Boolean
+  id: Int
+  imageUri: String
+  isFollowed: Boolean
+  lastMatchDate: Long
+  liveMatches: [MatchLiveType]
+  matches(
+    """
+    The request object used to filter matches returned based on input criteria.
+    """
+    request: LeagueMatchesRequestType!
+  ): [MatchType]
+
+  """
+  Find match details by steam account id. The return is modified to group the data by the GroupBy parameter.
+  """
+  matchesGroupBy(
+    """
+    The request object used to filter matches returned based on input criteria.
+    """
+    request: PlayerMatchesGroupByRequestType!
+  ): [MatchGroupByType]
+  name: String
+  nodeGroups: [LeagueNodeGroupType]
+  private: Boolean
+  prizePool: Int
+  prizePoolPercentages: [LeaguePrizePoolPercentageType]
+  region: LeagueRegion
+  series(
+    """
+    When searching for league matches, an array of the stage type ids the match
+    must be in. Stages: Open Qualifers = 1, Closed Qualifers = 2, Champions
+    Qualifers = 3, Group Stage = 4, Main Event = 5
+    """
+    leagueStageTypeIds: [LeagueStage]
+
+    """
+    A series id to include in this query, excluding all results that do not have this series id.
+    """
+    seriesId: Int
+
+    """
+    The amount of data to skip before collecting your query. This is useful for Paging.
+    """
+    skip: Int
+
+    """
+    The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+    """
+    take: Int
+
+    """
+    A team id to include in this query, excluding all results that do not have this team id.
+    """
+    teamId: Int
+  ): [SeriesType]
+  standings: [TeamPrizeType]
+  startDateTime: Long
+  stats(
+    """
+    When searching for league matches, an array of the stage type ids the match
+    must be in. Stages: Open Qualifers = 1, Closed Qualifers = 2, Champions
+    Qualifers = 3, Group Stage = 4, Main Event = 5
+    """
+    leagueStageTypeIds: [LeagueStage]
+  ): LeagueStatType
+  stopSalesTime: DateTime
+  streams: [LeagueStreamType]
+  tables(
+    """
+    To modify the values of Kills, Deaths, Assists, etc.  Accepted inputs are Average (default), Highest, Lowest, Median.
+    """
+    calculateTypeId: TableCalculateEnum
+
+    """
+    When searching for league matches, an array of the stage type ids the match
+    must be in. Stages: Open Qualifers = 1, Closed Qualifers = 2, Champions
+    Qualifers = 3, Group Stage = 4, Main Event = 5
+    """
+    leagueStageTypeIds: [LeagueStage]
+  ): LeagueTableType
+  tier: LeagueTier
+  tournamentUrl: String
+  venue: String
+}
+
+enum LeaverStatusEnum {
+  NONE
+  DISCONNECTED
+  DISCONNECTED_TOO_LONG
+  ABANDONED
+  AFK
+  NEVER_CONNECTED
+  NEVER_CONNECTED_TOO_LONG
+  FAILED_TO_READY_UP
+  DECLINED_READY_UP
+}
+
+type LiveEventMatchDireTideStompType {
+  match: DireTideCustomGameMatchType
+}
+
+type LiveEventPlayerDireTideCandyScoredType {
+  candyScored: Short
+  heroId: Short
+  match: DireTideCustomGameMatchType
+  steamAccount: SteamAccountType
+}
+
+type LiveEventPlayerHeroAssistsType {
+  assistCount: Byte
+  heroId: Short
+  match: MatchType
+  steamAccount: SteamAccountType
+}
+
+type LiveEventPlayerHeroBuildingDamageType {
+  buildingDamage: Int
+  heroId: Short
+  match: MatchType
+  steamAccount: SteamAccountType
+}
+
+type LiveEventPlayerHeroDewardType {
+  dewardCount: Byte
+  heroId: Short
+  match: MatchType
+  steamAccount: SteamAccountType
+}
+
+type LiveEventPlayerHeroDotaPlusLevelType {
+  heroId: Short
+  level: Byte
+  match: MatchType
+  steamAccount: SteamAccountType
+}
+
+type LiveEventPlayerHeroExpPerMinuteType {
+  expPerMinute: Short
+  heroId: Short
+  match: MatchType
+  steamAccount: SteamAccountType
+}
+
+type LiveEventPlayerHeroGoldPerMinuteType {
+  goldPerMinute: Short
+  heroId: Short
+  match: MatchType
+  steamAccount: SteamAccountType
+}
+
+type LiveEventPlayerHeroHealingType {
+  healingAmount: Int
+  heroId: Short
+  match: MatchType
+  steamAccount: SteamAccountType
+}
+
+type LiveEventPlayerHeroHeroDamageType {
+  heroDamage: Int
+  heroId: Short
+  match: MatchType
+  steamAccount: SteamAccountType
+}
+
+type LiveEventPlayerHeroHighImpType {
+  heroId: Short
+  imp: Byte
+  match: MatchType
+  steamAccount: SteamAccountType
+}
+
+type LiveEventPlayerHeroItemPurchaseType {
+  heroId: Short
+  itemCount: Byte
+  itemId: Short
+  match: MatchType
+  steamAccount: SteamAccountType
+}
+
+type LiveEventPlayerHeroKillsType {
+  heroId: Short
+  killCount: Byte
+  match: MatchType
+  steamAccount: SteamAccountType
+}
+
+type LiveEventPlayerHeroWinStreakType {
+  heroId: Short
+  match: MatchType
+  steamAccount: SteamAccountType
+  winStreakCount: Byte
+}
+
+type LiveEventPlayerRampageType {
+  heroId: Short
+  match: MatchType
+  rampageCount: Byte
+  steamAccount: SteamAccountType
+}
+
+type LiveEventPlayerRankUpType {
+  match: MatchType
+  rank: Byte
+  steamAccount: SteamAccountType
+}
+
+type LiveEventPlayerWinStreakType {
+  match: MatchType
+  steamAccount: SteamAccountType
+  winStreakCount: Byte
+}
+
+type LiveEventProPlayerLiveType {
+  match: MatchLiveType
+  steamAccounts: [SteamAccountType]
+}
+
+union LiveEventType = LiveEventPlayerRampageType | LiveEventPlayerWinStreakType | LiveEventPlayerHeroWinStreakType | LiveEventPlayerHeroKillsType | LiveEventPlayerHeroAssistsType | LiveEventPlayerHeroBuildingDamageType | LiveEventPlayerHeroHealingType | LiveEventPlayerHeroHeroDamageType | LiveEventPlayerHeroGoldPerMinuteType | LiveEventPlayerHeroExpPerMinuteType | LiveEventPlayerHeroHighImpType | LiveEventPlayerHeroDotaPlusLevelType | LiveEventPlayerRankUpType | LiveEventProPlayerLiveType | LiveEventPlayerHeroItemPurchaseType | LiveEventPlayerHeroDewardType | LiveEventMatchDireTideStompType | LiveEventPlayerDireTideCandyScoredType
+
+type LiveQuery {
+  """
+  Find a live match by match id. A live match is data where a match is on the
+  Dota watch list and still active. All League games are also Live. id is a
+  required input field.
+  """
+  match(
+    """
+    The id of the Dota match to include in this query, excluding all results that do not include this id.
+    """
+    id: Long!
+
+    """
+    The amount in seconds you wish to skip until you start getting MatchEvents
+    or PlayerMatchEvents. When requesting reply data back, you may only want the
+    updates from X second on. This will skip the first set of seconds and give
+    everything after this time.
+    """
+    skipPlaybackDuration: Int
+  ): MatchLiveType
+
+  """
+  Find all live matches. A live match is data where a match is on the Dota watch
+  list and still active. All League games are also Live.
+  """
+  matches(request: MatchLiveRequestType): [MatchLiveType]
+}
+
+enum LobbyTypeEnum {
+  UNRANKED
+  PRACTICE
+  TOURNAMENT
+  TUTORIAL
+  COOP_VS_BOTS
+  TEAM_MATCH
+  SOLO_QUEUE
+  RANKED
+  SOLO_MID
+  BATTLE_CUP
+  EVENT
+  DIRE_TIDE
+}
+
+type LobbyTypeType {
+  id: Int!
+  name: String
+}
+
+scalar Long
+
+enum MapLocationEnums {
+  RADIANT_BASE
+  RADIANT_OFF_LANE
+  RADIANT_MID_LANE
+  RADIANT_SAFE_LANE
+  DIRE_BASE
+  DIRE_OFF_LANE
+  DIRE_MID_LANE
+  DIRE_SAFE_LANE
+  RIVER
+  ROSHAN
+  ROAMING
+  RADIANT_FOUNTAIN
+  DIRE_FOUNTAIN
+}
+
+enum MatchAnalysisOutcomeType {
+  NONE
+  STOMPED
+  COMEBACK
+  CLOSE_GAME
+}
+
+type MatchesDayType {
+  day: Long!
+  matchCount: Int!
+}
+
+type MatchesGameVersionType {
+  gameVersionId: Short!
+  matchCount: Int!
+}
+
+type MatchesHourType {
+  hour: Long!
+  matchCount: Int!
+}
+
+type MatchesMonthType {
+  matchCount: Int!
+  month: Long!
+}
+
+type MatchesWeekType {
+  matchCount: Int!
+  week: Long!
+}
+
+type MatchGroupByAssistsType {
+  assistCount: Long
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByAwardType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  award: MatchPlayerAward
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByClusterType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  cluster: Long
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByDateDayHeroType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  dateDay: Long
+  firstMatchDateTime: Long
+  hero(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    gameVersionId: Short!
+  ): HeroType
+  heroId: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByDateDayType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  dateDay: Long
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByDeathsType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  deathCount: Long
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByDurationMinutesType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  durationMinutes: Long
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByFactionType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  isRadiant: Boolean
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByGameModeType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  gameMode: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByGameVersionType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  gameVersion: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByGoldPerMinuteType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  goldPerMinute: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByHeroPerformanceType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  heroId: Short
+  lastMatchDateTime: Long
+  matchCount: Int
+  position: MatchPlayerPositionType
+  winCount: Int
+}
+
+type MatchGroupByHeroType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  hero(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    gameVersionId: Short!
+  ): HeroType
+  heroId: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByHourType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  hour: Short
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByIsIntentionalFeedingType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  isIntentionalFeeding: Boolean
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByIsLeagueType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  isLeague: Boolean
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByIsLeaverType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  isLeaver: Boolean
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByIsPartyType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  isParty: Boolean
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByIsRandomType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  isRandom: Boolean
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByIsSeriesType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  isSeries: Boolean
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByIsStatsType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  isStats: Boolean
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByIsVictoryType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  isVictory: Boolean
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByKillsType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  killCount: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByLaneType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  lane: MatchLaneType
+  lastMatchDateTime: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByLeagueIdType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  league: LeagueType
+  leagueId: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByLevelType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  level: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByLobbyTypeType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  lobbyType: Long
+  matchCount: Int
+  winCount: Int
+}
+
+type MatchGroupByPositionType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  position: MatchPlayerPositionType
+  winCount: Int
+}
+
+type MatchGroupByRegionType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  region: Long
+  winCount: Int
+}
+
+type MatchGroupByRoamLaneType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  roamLane: MatchPlayerAward
+  winCount: Int
+}
+
+type MatchGroupByRoleType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  role: MatchPlayerRoleType
+  winCount: Int
+}
+
+type MatchGroupBySteamAccountIdAgainstTeamType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+  winCount: Int
+}
+
+type MatchGroupBySteamAccountIdHeroIdAgainstTeamType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  hero(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    gameVersionId: Short!
+  ): HeroType
+  heroId: Short
+  lastMatchDateTime: Long
+  matchCount: Int
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+  winCount: Int
+}
+
+type MatchGroupBySteamAccountIdHeroIdType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  hero(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    gameVersionId: Short!
+  ): HeroType
+  heroId: Short
+  lastMatchDateTime: Long
+  matchCount: Int
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+  winCount: Int
+}
+
+type MatchGroupBySteamAccountIdHeroIdWithTeamType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  hero(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    gameVersionId: Short!
+  ): HeroType
+  heroId: Short
+  lastMatchDateTime: Long
+  matchCount: Int
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+  winCount: Int
+}
+
+type MatchGroupBySteamAccountIdType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+  winCount: Int
+}
+
+type MatchGroupBySteamAccountIdWithTeamType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+  winCount: Int
+}
+
+type MatchGroupByTeamType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  team: TeamType
+  teamId: Long
+  winCount: Int
+}
+
+type MatchGroupByTotalKillsType {
+  avgAssists: Float
+  avgDeaths: Float
+  avgExperiencePerMinute: Int
+  avgGoldPerMinute: Int
+  avgImp: Int
+  avgKDA: Float
+  avgKills: Float
+  avgTowerDamage: Float
+  firstMatchDateTime: Long
+  lastMatchDateTime: Long
+  matchCount: Int
+  totalKills: Long
+  winCount: Int
+}
+
+union MatchGroupByType = MatchGroupByHeroType | MatchGroupByFactionType | MatchGroupByKillsType | MatchGroupByDeathsType | MatchGroupByAssistsType | MatchGroupByIsLeaverType | MatchGroupByLevelType | MatchGroupByIsPartyType | MatchGroupByIsRandomType | MatchGroupByLaneType | MatchGroupByRoleType | MatchGroupByIsIntentionalFeedingType | MatchGroupByAwardType | MatchGroupByRoamLaneType | MatchGroupByIsVictoryType | MatchGroupByDurationMinutesType | MatchGroupByClusterType | MatchGroupByRegionType | MatchGroupByLobbyTypeType | MatchGroupByIsLeagueType | MatchGroupByIsSeriesType | MatchGroupByGameModeType | MatchGroupByIsStatsType | MatchGroupByGameVersionType | MatchGroupByTeamType | MatchGroupByHeroPerformanceType | MatchGroupBySteamAccountIdType | MatchGroupBySteamAccountIdHeroIdType | MatchGroupBySteamAccountIdWithTeamType | MatchGroupBySteamAccountIdHeroIdWithTeamType | MatchGroupBySteamAccountIdAgainstTeamType | MatchGroupBySteamAccountIdHeroIdAgainstTeamType | MatchGroupByLeagueIdType | MatchGroupByPositionType | MatchGroupByDateDayType | MatchGroupByDateDayHeroType | MatchGroupByTotalKillsType | MatchGroupByGoldPerMinuteType | MatchGroupByHourType
+
+enum MatchLaneType {
+  ROAMING
+  SAFE_LANE
+  MID_LANE
+  OFF_LANE
+  JUNGLE
+  UNKNOWN
+}
+
+type MatchLiveBuildingDetailType {
+  indexId: Int
+  isAlive: Boolean!
+  isRadiant: Boolean
+  npcId: Int
+  positionX: Int
+  positionY: Int
+  time: Int!
+  type: BuildingType
+}
+
+enum MatchLiveGameState {
+  INIT
+  WAIT_FOR_PLAYERS_TO_LOAD
+  HERO_SELECTION
+  STRATEGY_TIME
+  PRE_GAME
+  GAME_IN_PROGRESS
+  POST_GAME
+  DISCONNECT
+  TEAM_SHOWCASE
+  CUSTOM_GAME_SETUP
+  WAIT_FOR_MAP_TO_LOAD
+  SCENARIO_SETUP
+  PLAYER_DRAFT
+  LAST
+}
+
+type MatchLiveInsightType {
+  lastSeries: [SeriesType]
+  teamOneLeagueMatchCount: Int!
+  teamOneLeagueWinCount: Int!
+  teamOneVsWinCount: Int!
+  teamTwoLeagueMatchCount: Int!
+  teamTwoLeagueWinCount: Int!
+  teamTwoVsWinCount: Int!
+}
+
+type MatchLivePickBanType {
+  adjustedWinRate: Float
+  bannedHeroId: Short
+  baseWinRate: Float
+  durationValues: [Float]
+  heroId: Short
+  isPick: Boolean!
+  isRadiant: Boolean
+  letter: PlusLetterType
+  order: Int
+  position: MatchPlayerPositionType
+  positionValues: [Float]
+  winRateValues: [Float]
+}
+
+type MatchLivePlaybackDataType {
+  buildingEvents: [MatchLiveBuildingDetailType]
+  direScore: [MatchLiveTeamScoreDetailType]
+  pickBans: [MatchLivePickBanType]
+  radiantScore: [MatchLiveTeamScoreDetailType]
+  roshanEvents: [MatchLiveRoshanDetailType]
+}
+
+type MatchLivePlayerAssistDetailType {
+  positionX: Int!
+  positionY: Int!
+  time: Int!
+}
+
+type MatchLivePlayerDeathDetailType {
+  positionX: Int!
+  positionY: Int!
+  time: Int!
+}
+
+type MatchLivePlayerDenyDetailType {
+  positionX: Int!
+  positionY: Int!
+  time: Int!
+}
+
+type MatchLivePlayerExperienceDetailType {
+  expPerMinute: Int!
+  time: Int!
+}
+
+type MatchLivePlayerGoldDetailType {
+  gold: Int!
+  goldPerMinute: Int!
+  networth: Int!
+  networthDifference: Int!
+  time: Int!
+}
+
+type MatchLivePlayerImpDetailType {
+  imp: Short!
+  time: Int!
+}
+
+type MatchLivePlayerInventoryDetailType {
+  backpackId0: Short
+  backpackId1: Short
+  backpackId2: Short
+  itemId0: Short
+  itemId1: Short
+  itemId2: Short
+  itemId3: Short
+  itemId4: Short
+  itemId5: Short
+  time: Int!
+}
+
+type MatchLivePlayerKillDetailType {
+  positionX: Int!
+  positionY: Int!
+  time: Int!
+}
+
+type MatchLivePlayerLastHitDetailType {
+  positionX: Int!
+  positionY: Int!
+  time: Int!
+}
+
+type MatchLivePlayerLevelDetailType {
+  level: Int!
+  time: Int!
+}
+
+type MatchLivePlayerPositionDetailType {
+  time: Int!
+  x: Int!
+  y: Int!
+}
+
+type MatchLivePlayerType {
+  backpackId0: Short
+  backpackId1: Short
+  backpackId2: Short
+  baseWinRateValue: Float
+  experiencePerMinute: UShort
+  gameVersionId: Short
+  gold: Int
+  goldPerMinute: UShort
+  goldSpent: Int
+  hero: HeroType
+  heroDamage: Int
+  heroId: Short
+  impPerMinute: [MatchLivePlayerImpDetailType]
+  isRadiant: Boolean
+  itemId0: Short
+  itemId1: Short
+  itemId2: Short
+  itemId3: Short
+  itemId4: Short
+  itemId5: Short
+  leaverStatus: Byte
+  level: Byte
+  matchId: Long
+  name: String
+  networth: Int
+  numAssists: Byte
+  numDeaths: Byte
+  numDenies: UShort
+  numKills: Byte
+  numLastHits: UShort
+  playbackData: MatchPlayerLivePlaybackDataType
+  playerSlot: Byte
+  position: MatchPlayerPositionType
+  respawnTimer: Short
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+  towerDamage: Int
+  ultimateCooldown: Short
+  ultimateState: Short
+}
+
+enum MatchLiveRequestOrderBy {
+  GAME_TIME
+  MATCH_ID
+  SPECTATOR_COUNT
+  AVERAGE_RANK
+}
+
+input MatchLiveRequestType {
+  """
+  Only return Live Matches In Progress that are currently in these states.
+  """
+  gameStates: [MatchLiveGameState]
+
+  """
+  The hero id to include in this query, excluding all results that do not include this hero.
+  """
+  heroId: Short
+
+  """
+  Returns only matches that are no longer active and completed but not yet deleted.
+  """
+  isCompleted: Boolean
+
+  """Whether the match is a league match or not."""
+  isLeague: Boolean
+
+  """
+  Returns only matches that are currently still being updated by the backend.
+  """
+  isParsing: Boolean
+
+  """
+  Playback Data can contain a lot of information. This will only display the most recent event for each of the fields.
+  """
+  lastPlaybackEventOnly: Boolean
+
+  """
+  A league id to include in this query, excluding all results that do not have this league id.
+  """
+  leagueId: Int
+
+  """
+  An array of league ids to include in this query, excluding all results that do not include one of these leagues.
+  """
+  leagueIds: [Int]
+
+  """The order in which the data returned will be sorted by."""
+  orderBy: MatchLiveRequestOrderBy
+
+  """
+  The amount of data to skip before collecting your query. This is useful for Paging.
+  """
+  skip: Int
+
+  """
+  The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+  """
+  take: Int
+
+  """
+  An array of tier ids to include in this query, excluding all results that do not include one of these tiers.
+  """
+  tiers: [LeagueTier]
+}
+
+type MatchLiveRoshanDetailType {
+  isAlive: Boolean
+  respawnTimer: Int
+  time: Int
+}
+
+type MatchLiveTeamScoreDetailType {
+  score: Short
+  time: Int
+}
+
+type MatchLiveType {
+  averageRank: Int
+  buildingState: Long
+  completed: Boolean
+  createdDateTime: Long
+  delay: Short
+  direScore: Byte
+  direTeam: TeamType
+  direTeamId: Int
+  durationValues: [Float]
+  gameMinute: Short
+  gameMode: GameModeEnumType
+  gameState: MatchLiveGameState
+  gameTime: Int
+  insight: MatchLiveInsightType
+  isParsing: Boolean
+  isUpdating: Boolean
+  league: LeagueType
+  leagueId: Int
+  liveWinRateValues: [MatchLiveWinRateDetailType]
+  lobbyId: Long
+  lobbyType: LobbyTypeEnum
+  matchId: Long
+  modifiedDateTime: Long
+  numHumanPlayers: Byte
+  parseBeginGameTime: Int
+  playbackData: MatchLivePlaybackDataType
+  players: [MatchLivePlayerType]
+  radiantLead: Int
+  radiantScore: Byte
+  radiantTeam: TeamType
+  radiantTeamId: Int
+  serverSteamId: Long
+  spectators: Int
+  winRateValues: [Float]
+}
+
+type MatchLiveWinRateDetailType {
+  time: Int!
+  winRate: Float!
+}
+
+type MatchmakingStatsType {
+  australia: Int!
+  austria: Int!
+  brazil: Int!
+  chile: Int!
+  dubai: Int!
+  europe: Int!
+  india: Int!
+  japan: Int!
+  perfectWorldTelecom: Int!
+  perfectWorldTelecomGuangdong: Int!
+  perfectWorldTelecomWuhan: Int!
+  perfectWorldTelecomZhejiang: Int!
+  perfectWorldUnicom: Int!
+  perfectWorldUnicomTianjin: Int!
+  peru: Int!
+  singapore: Int!
+  southAfrica: Int!
+  stockholm: Int!
+  taiwan: Int!
+  time: Long!
+  uSEast: Int!
+  uSWest: Int!
+}
+
+type MatchPickBanGroupByType {
+  banCount: Int
+  heroId: Short
+  matchCount: Int
+  pickCount: Int
+}
+
+type MatchPlaybackDataBuildingEventType {
+  didShrineActivate: Boolean
+  hp: Int
+  indexId: Int
+  isRadiant: Boolean
+  maxHp: Int
+  npcId: Int
+  positionX: Int
+  positionY: Int
+  time: Int!
+  type: BuildingType
+}
+
+type MatchplaybackDataCourierEventObjectType {
+  didCastBoost: Boolean
+  hp: Int
+  isFlying: Boolean
+  item0Id: Int
+  item1Id: Int
+  item2Id: Int
+  item3Id: Int
+  item4Id: Int
+  item5Id: Int
+  positionX: Int
+  positionY: Int
+  respawnTime: Int
+  time: Int!
+}
+
+type MatchPlaybackDataCourierEventType {
+  events: [MatchplaybackDataCourierEventObjectType]
+  id: Int!
+  isRadiant: Boolean
+  ownerHero: Int
+}
+
+type MatchPlaybackDataRoshanEventType {
+  createTime: Int
+  hp: Int
+  item0: Int
+  item1: Int
+  item2: Int
+  item3: Int
+  item4: Int
+  item5: Int
+  maxHp: Int
+  time: Int!
+  totalDamageTaken: Int
+  x: Int
+  y: Int
+}
+
+type MatchPlaybackDataRuneEventType {
+  action: Int!
+  indexId: Int!
+  location: Int!
+  positionX: Int!
+  positionY: Int!
+  rune: Int!
+  time: Int!
+}
+
+type MatchPlaybackDataTowerDeathEventType {
+  dire: Int!
+  radiant: Int!
+  time: Int!
+}
+
+type MatchPlaybackDataType {
+  buildingEvents: [MatchPlaybackDataBuildingEventType]
+  courierEvents: [MatchPlaybackDataCourierEventType]
+  direCaptainHeroId: Long
+  radiantCaptainHeroId: Long
+  roshanEvents: [MatchPlaybackDataRoshanEventType]
+  runeEvents: [MatchPlaybackDataRuneEventType]
+  towerDeathEvents: [MatchPlaybackDataTowerDeathEventType]
+  wardEvents: [MatchPlaybackDataWardEventType]
+}
+
+type MatchPlaybackDataWardEventType {
+  action: SpawnActionType
+  fromPlayer: Int
+  indexId: Int!
+  playerDestroyed: Int
+  positionX: Int!
+  positionY: Int!
+  time: Int!
+  wardType: WardType
+}
+
+type MatchPlayerAdditionalUnitType {
+  backpack0Id: Short
+  backpack1Id: Short
+  backpack2Id: Short
+  item0Id: Short
+  item1Id: Short
+  item2Id: Short
+  item3Id: Short
+  item4Id: Short
+  item5Id: Short
+  neutral0Id: Short
+}
+
+enum MatchPlayerAward {
+  NONE
+  MVP
+  TOP_CORE
+  TOP_SUPPORT
+}
+
+type MatchPlayerHeroDamageSourceAbilityReportObjectType {
+  abilityId: Int!
+  amount: Int!
+  count: Int!
+}
+
+type MatchPlayerHeroDamageSourceItemReportObjectType {
+  amount: Int!
+  count: Int!
+  itemId: Int!
+}
+
+type MatchPlayerHeroDamageTargetReportObjectType {
+  amount: Int!
+  target: Int!
+}
+
+type MatchPlayerHeroDamageTotalRecievedReportObjectType {
+  disableCount: Int!
+  disableDuration: Int!
+  heal: Int!
+  magicalDamage: Int!
+  physicalDamage: Int!
+  pureDamage: Int!
+  slowCount: Int!
+  slowDuration: Int!
+  stunCount: Int!
+  stunDuration: Int!
+}
+
+type MatchPlayerHeroDamageTotalReportObjectType {
+  allyHeal: Int!
+  disableCount: Int!
+  disableDuration: Int!
+  magicalDamage: Int!
+  physicalDamage: Int!
+  pureDamage: Int!
+  selfHeal: Int!
+  slowCount: Int!
+  slowDuration: Int!
+  stunCount: Int!
+  stunDuration: Int!
+}
+
+type MatchPlayerInventoryObjectType {
+  charges: Int
+  itemId: Int!
+  secondaryCharges: Int
+}
+
+type MatchPlayerInventoryType {
+  backPack0: MatchPlayerInventoryObjectType
+  backPack1: MatchPlayerInventoryObjectType
+  backPack2: MatchPlayerInventoryObjectType
+  item0: MatchPlayerInventoryObjectType
+  item1: MatchPlayerInventoryObjectType
+  item2: MatchPlayerInventoryObjectType
+  item3: MatchPlayerInventoryObjectType
+  item4: MatchPlayerInventoryObjectType
+  item5: MatchPlayerInventoryObjectType
+  neutral0: MatchPlayerInventoryObjectType
+}
+
+type MatchPlayerItemPurchaseEventType {
+  itemId: Int!
+  time: Int!
+}
+
+type MatchPlayerLivePlaybackDataType {
+  assistEvents: [MatchLivePlayerAssistDetailType]
+  csEvents: [MatchLivePlayerLastHitDetailType]
+  deathEvents: [MatchLivePlayerDeathDetailType]
+  denyEvents: [MatchLivePlayerDenyDetailType]
+  experienceEvents: [MatchLivePlayerExperienceDetailType]
+  goldEvents: [MatchLivePlayerGoldDetailType]
+  inventoryEvents: [MatchLivePlayerInventoryDetailType]
+  killEvents: [MatchLivePlayerKillDetailType]
+  levelEvents: [MatchLivePlayerLevelDetailType]
+  positionEvents: [MatchLivePlayerPositionDetailType]
+}
+
+type MatchPlayerPlaybackDataType {
+  abilityActiveLists: [AbilityActiveListType]
+  abilityLearnEvents: [AbilityLearnEventsType]
+  abilityUsedEvents: [AbilityUsedEventsType]
+  assistEvents: [AssistDetailType]
+  buyBackEvents: [BuyBackDetailType]
+  csEvents: [LastHitDetailType]
+  deathEvents: [DeathDetailType]
+  experienceEvents: [ExperienceDetailType]
+  goldEvents: [GoldDetailType]
+  healEvents: [HealDetailType]
+  heroDamageEvents: [HeroDamageDetailType]
+  inventoryEvents: [InventoryType]
+  itemUsedEvents: [ItemUsedEventType]
+  killEvents: [KillDetailType]
+  playerUpdateAttributeEvents: [PlayerUpdateAttributeDetailType]
+  playerUpdateBattleEvents: [PlayerUpdateBattleDetailType]
+  playerUpdateGoldEvents: [PlayerUpdateGoldDetailType]
+  playerUpdateHealthEvents: [PlayerUpdateHealthDetailType]
+  playerUpdateLevelEvents: [PlayerUpdateLevelDetailType]
+  playerUpdatePositionEvents: [PlayerUpdatePositionDetailType]
+  purchaseEvents: [ItemPurchaseType]
+  runeEvents: [PlayerRuneDetailType]
+  spiritBearInventoryEvents: [SpiritBearInventoryType]
+  streakEvents: [StreakEventType]
+  towerDamageEvents: [TowerDamageDetailType]
+}
+
+enum MatchPlayerPositionType {
+  POSITION_1
+  POSITION_2
+  POSITION_3
+  POSITION_4
+  POSITION_5
+  UNKNOWN
+  FILTERED
+  ALL
+}
+
+enum MatchPlayerRoleType {
+  CORE
+  LIGHT_SUPPORT
+  HARD_SUPPORT
+  UNKNOWN
+}
+
+type MatchPlayerSpectatorType {
+  isRadiantCoach: Boolean
+  isVictory: Boolean
+  steamId: Long
+}
+
+type MatchPlayerSpiritBearInventoryType {
+  backPack0Id: Int
+  backPack1Id: Int
+  backPack2Id: Int
+  item0Id: Int
+  item1Id: Int
+  item2Id: Int
+  item3Id: Int
+  item4Id: Int
+  item5Id: Int
+  neutral0Id: Int
+}
+
+type MatchPlayerStatsAbilityCastObjectType {
+  count: Int!
+  damage: Int!
+  duration: Int
+  target: Int!
+}
+
+type MatchPlayerStatsAbilityCastReportType {
+  abilityId: Int!
+  count: Int!
+  targets: [MatchPlayerStatsAbilityCastObjectType]
+}
+
+type MatchPlayerStatsActionReportType {
+  attackPosition: Int!
+  attackTarget: Int!
+  castNoTarget: Int!
+  castPosition: Int!
+  castTarget: Int!
+  glyphCast: Int!
+  heldPosition: Int!
+  moveToPosition: Int!
+  moveToTarget: Int!
+  pingUsed: Int!
+  scanUsed: Int!
+}
+
+type MatchPlayerStatsAllTalkEventType {
+  message: String
+  pausedTick: Int!
+  time: Int!
+}
+
+type MatchPlayerStatsAssistEventType {
+  gold: Int
+  positionX: Int
+  positionY: Int
+  target: Int
+  time: Int!
+  xp: Int
+}
+
+type MatchPlayerStatsBuffEventType {
+  abilityId: Int
+  itemId: Int
+  stackCount: Int
+  time: Int!
+}
+
+type MatchPlayerStatsChatWheelEventType {
+  chatWheelId: Short
+  pauseTick: Int
+  time: Int!
+}
+
+type MatchPlayerStatsCourierKillEventType {
+  positionX: Int
+  positionY: Int
+  time: Int!
+}
+
+type MatchPlayerStatsDeathEventType {
+  assist: [Short!]
+  attacker: Short
+  byAbility: Int
+  byItem: Int
+  goldFed: Int
+  goldLost: Int
+  hasHealAvailable: Boolean
+  isAttemptTpOut: Boolean
+  isBurst: Boolean
+  isDieBack: Boolean
+  isEngagedOnDeath: Boolean
+  isTracked: Boolean
+  isWardWalkThrough: Boolean
+  positionX: Int
+  positionY: Int
+  target: Int
+  time: Int!
+  timeDead: Int
+  xpFed: Int
+}
+
+type MatchPlayerStatsFarmDistributionObjectType {
+  count: Int!
+  gold: Int
+  id: Int!
+  xp: Int
+}
+
+type MatchPlayerStatsFarmDistributionReportType {
+  abandonGold: Int!
+  ancientLocation: [MatchPlayerStatsFarmDistributionObjectType]
+  bountyGold: MatchPlayerStatsFarmDistributionObjectType
+  buildings: [MatchPlayerStatsFarmDistributionObjectType]
+  buyBackGold: Int!
+  creepLocation: [MatchPlayerStatsFarmDistributionObjectType]
+  creepType: [MatchPlayerStatsFarmDistributionObjectType]
+  neutralLocation: [MatchPlayerStatsFarmDistributionObjectType]
+  other: [MatchPlayerStatsFarmDistributionObjectType]
+}
+
+type MatchPlayerStatsHeroDamageReportType {
+  dealtSourceAbility: [MatchPlayerHeroDamageSourceAbilityReportObjectType]
+  dealtSourceItem: [MatchPlayerHeroDamageSourceItemReportObjectType]
+  dealtTargets: [MatchPlayerHeroDamageTargetReportObjectType]
+  dealtTotal: MatchPlayerHeroDamageTotalReportObjectType
+  receivedSourceAbility: [MatchPlayerHeroDamageSourceAbilityReportObjectType]
+  receivedSourceItem: [MatchPlayerHeroDamageSourceItemReportObjectType]
+  receivedTargets: [MatchPlayerHeroDamageTargetReportObjectType]
+  receivedTotal: MatchPlayerHeroDamageTotalRecievedReportObjectType
+}
+
+type MatchPlayerStatsItemUsedEventType {
+  count: Int
+  itemId: Int!
+}
+
+type MatchPlayerStatsKillEventType {
+  assist: [Int!]
+  byAbility: Int
+  byItem: Int
+  gold: Int
+  isGank: Boolean
+  isInvisible: Boolean
+  isSmoke: Boolean
+  isSolo: Boolean
+  isTpRecently: Boolean
+  positionX: Int
+  positionY: Int
+  target: Int
+  time: Int!
+  xp: Int
+}
+
+type MatchPlayerStatsLocationReportType {
+  positionX: Int!
+  positionY: Int!
+}
+
+type MatchPlayerStatsRuneEventType {
+  action: RuneAction
+  gold: Int
+  positionX: Int
+  positionY: Int
+  rune: RuneEnums
+  time: Int!
+}
+
+type MatchPlayerStatsTowerDamageReportType {
+  damage: Int!
+  damageCreeps: Int!
+  damageFromAbility: Int!
+  npcId: Int!
+}

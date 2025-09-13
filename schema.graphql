@@ -1,0 +1,3025 @@
+schema {
+  query: DotaQuery
+  mutation: DotaMutation
+  subscription: DotaSubscription
+}
+
+type AbilityActiveListType {
+  ability0: Short
+  ability1: Short
+  ability2: Short
+  ability3: Short
+  ability4: Short
+  ability5: Short
+  ability6: Short
+  ability7: Short
+  time: Int!
+}
+
+type AbilityAttributeType {
+  linkedSpecialBonusAbilityId: Short
+  name: String
+  requiresScepter: Boolean
+  value: String
+}
+
+type AbilityCustomGameLanguageType {
+  description: String
+  displayName: String
+}
+
+type AbilityCustomGameType {
+  abilityName: String
+  id: Short
+  language: AbilityCustomGameLanguageType
+  name: String
+}
+
+enum AbilityDispellEnum {
+  NONE
+  NO
+  YES
+  YES_STRONG
+}
+
+type AbilityLanguageType {
+  aghanimDescription: String
+  attributes: [String]
+  description: [String]
+  displayName: String
+  lore: String
+  notes: [String]
+  shardDescription: String
+}
+
+type AbilityLearnEventsType {
+  abilityId: Short
+  isMaxLevel: Boolean
+  isTalent: Boolean
+  isUltimate: Boolean
+  level: Int!
+  levelObtained: Int!
+  time: Int!
+}
+
+type AbilityStatType {
+  abilityId: Short
+  behavior: Long
+  castPoint: [Float]
+  castRange: [Int]
+  castRangeBuffer: [Int]
+  channelTime: [Float]
+  chargeRestoreTime: String
+  charges: String
+  cooldown: [Float]
+  damage: [Float]
+  dispellable: AbilityDispellEnum
+  displayAdditionalHeroes: Boolean
+  duration: String
+  fightRecapLevel: Short
+  hasScepterUpgrade: Boolean
+  hasShardUpgrade: Boolean
+  hotKeyOverride: String
+  isGrantedByScepter: Boolean
+  isGrantedByShard: Boolean
+  isInnate: Boolean
+  isOnCastbar: Boolean
+  isOnLearnbar: Boolean
+  isUltimate: Boolean
+  levelsBetweenUpgrades: Byte
+  linkedAbilityId: Short
+  manaCost: [Float]
+  maxLevel: Byte
+  modifierSupportBonus: Short
+  modifierSupportValue: Float
+  requiredLevel: Byte
+  spellImmunity: Int
+  type: Int
+  unitDamageType: Int
+  unitTargetFlags: Long
+  unitTargetTeam: Int
+  unitTargetType: Long
+}
+
+type AbilityType {
+  attributes: [AbilityAttributeType]
+  id: Short
+  isTalent: Boolean
+  language: AbilityLanguageType
+  name: String
+  stat: AbilityStatType
+  uri: String
+}
+
+type AbilityUsedEventsType {
+  abilityId: Short
+  attacker: Short
+  target: Short
+  time: Int!
+}
+
+type AdminMutation {
+  deleteProSteamAccount(request: DeleteProSteamAccountRequestType!): Boolean
+  mergeProSteamAccount(request: [MergeProSteamAccountRequestType]!): Boolean
+}
+
+type AdminQuery {
+  """Returns a list of Stratz blogs."""
+  apiMemoryReport: [String]
+}
+
+enum AghanimLabDepthListAscensionAbilitiesEnum {
+  ASCENSION_ARMOR
+  ASCENSION_ARMOR_SAPPING
+  ASCENSION_ATTACK_SPEED
+  ASCENSION_BOMB
+  ASCENSION_CHILLING_TOUCH
+  ASCENSION_CRIT
+  ASCENSION_DAMAGE
+  ASCENSION_DRUNKEN
+  ASCENSION_EXTRA_FAST
+  ASCENSION_FLICKER
+  ASCENSION_HEAL_SUPPRESSION
+  ASCENSION_MAGIC_IMMUNITY
+  ASCENSION_MAGIC_RESIST
+  ASCENSION_VAMPIRIC
+  ASCENSION_MAGNETIC_FIELD
+  ASCENSION_SILENCE
+  ASCENSION_FIREFLY
+  ASCENSION_EMBIGGEN
+  ASCENSION_VENGEANCE
+  AGHSFORT_ASCENSION_INVIS
+  ASCENSION_METEORIC
+  ASCENSION_PLASMA_FIELD
+  ASCENSION_BULWARK
+}
+
+type AghanimLabDepthListAscensionAbilitiesObjectType {
+  abilityId: Short
+  modifierId: Short
+  type: AghanimLabDepthListAscensionAbilitiesEnum
+}
+
+enum AghanimLabDepthListEncounterEnum {
+  ENCOUNTER_EMPTY_CAVERN
+  ENCOUNTER_EMPTY_BEACH
+  ENCOUNTER_BREWMASTER
+  ENCOUNTER_HELLBEARS_PORTAL_V_3
+  ENCOUNTER_PINECONES
+  ENCOUNTER_QUILL_BEASTS
+  ENCOUNTER_JUNGLE_HIJINX
+  ENCOUNTER_TUSK_SKELETONS
+  ENCOUNTER_BOMBERS
+  ENCOUNTER_DROW_RANGER_MINIBOSS
+  ENCOUNTER_WAVE_BLASTERS
+  ENCOUNTER_BABY_OGRES
+  ENCOUNTER_MORPHLINGS_B
+  ENCOUNTER_ZEALOT_SCARABS
+  ENCOUNTER_OGRE_SEALS
+  ENCOUNTER_WARLOCKS
+  ENCOUNTER_GAUNTLET
+  ENCOUNTER_MORTY_TRANSITION
+  ENCOUNTER_PENGUINS_TRANSITION
+  ENCOUNTER_MIRANA
+  ENCOUNTER_MUSHROOM_MINES
+  ENCOUNTER_LEGION_COMMANDER
+  ENCOUNTER_TROLL_WARLORD
+  ENCOUNTER_PUDGE_MINIBOSS
+  ENCOUNTER_PUCKS
+  ENCOUNTER_DARK_SEER
+  ENCOUNTER_SPECTRES
+  ENCOUNTER_SHADOW_DEMONS
+  ENCOUNTER_NAGA_SIREN
+  ENCOUNTER_DIRE_SIEGE
+  ENCOUNTER_BIG_OGRES
+  ENCOUNTER_DRAGON_KNIGHT
+  ENCOUNTER_KUNKKA_TIDE
+  ENCOUNTER_ALCHEMIST
+  ENCOUNTER_ENRAGED_WILDWINGS
+  ENCOUNTER_ELEMENTAL_TINY
+  ENCOUNTER_BANDITS
+  ENCOUNTER_BOMB_SQUAD
+  ENCOUNTER_UNDEAD_WOODS
+  ENCOUNTER_PHOENIX
+  ENCOUNTER_BROODMOTHERS
+  ENCOUNTER_FIRE_ROSHAN
+  ENCOUNTER_BOSS_VISAGE
+  ENCOUNTER_BOSS_TIMBERSAW
+  ENCOUNTER_TEMPLE_GUARDIANS
+  ENCOUNTER_STOREGGA
+  ENCOUNTER_BOSS_VOID_SPIRIT
+  ENCOUNTER_AGHANIM
+  ENCOUNTER_JUNGLE_FIRE_MAZE
+  ENCOUNTER_CLIFF_PASS
+  ENCOUNTER_HELLFIRE_CANYON
+  ENCOUNTER_TEMPLE_GARDEN
+  ENCOUNTER_CASTLE_TRAPS
+  ENCOUNTER_CRYPT_TRAPS
+  ENCOUNTER_BONUS_CHICKEN
+  ENCOUNTER_PANGOLIER
+  ENCOUNTER_ROCK_GOLEMS
+  ENCOUNTER_WENDIGOES
+  ENCOUNTER_COLLAPSED_MINES
+  ENCOUNTER_BEARS_LAIR
+  ENCOUNTER_PINE_GROVE
+  ENCOUNTER_SACRED_GROUNDS
+  ENCOUNTER_DEEP_TRAPS
+  ENCOUNTER_DARK_FOREST
+  ENCOUNTER_TROPICAL_KEEP
+  ENCOUNTER_SALTY_SHORE
+  ENCOUNTER_REGAL_TRAPS
+  ENCOUNTER_DESERT_OASIS
+  ENCOUNTER_PRISON_TRAPS
+  ENCOUNTER_BRIDGE_TRAPS
+  ENCOUNTER_MOLE_CAVE
+  ENCOUNTER_BLOB_DUNGEON
+  ENCOUNTER_MULTIPLICITY
+  ENCOUNTER_CATACOMBS
+  ENCOUNTER_SWAMP_OF_SADNESS
+  ENCOUNTER_CAVERN_TRAPS
+  ENCOUNTER_AZIYOG_CAVERNS
+  ENCOUNTER_BAMBOO_GARDEN
+  ENCOUNTER_BOG_TRAPS
+  ENCOUNTER_BOSS_WINTER_WYVERN
+  ENCOUNTER_BOSS_EARTHSHAKER
+  ENCOUNTER_BOSS_DARK_WILLOW
+  ENCOUNTER_BOSS_RIZZRICK
+  ENCOUNTER_PENGUIN_SLEDDING
+  ENCOUNTER_BONUS_MANGO_ORCHARD
+  ENCOUNTER_BONUS_HOOKING
+  ENCOUNTER_MUSHROOM_MINES_2021
+  ENCOUNTER_GAOLERS
+  ENCOUNTER_EGGS_HOLDOUT
+  ENCOUNTER_SPOOK_TOWN
+  ENCOUNTER_TEMPLE_TRAPS
+  ENCOUNTER_CANOPY_TRAPS
+  ENCOUNTER_INNER_RING
+  ENCOUNTER_LESHRAC
+  ENCOUNTER_OUTWORLD
+  ENCOUNTER_TWILIGHT_MAZE
+  ENCOUNTER_RUINOUS_TRAPS
+  ENCOUNTER_BEACH_TRAPS
+  ENCOUNTER_GOLEM_GORGE
+  ENCOUNTER_SNAPFIRE
+  ENCOUNTER_POLARITY_SWAP
+  ENCOUNTER_STONEHALL_CITADEL
+  ENCOUNTER_MYSTICAL_TRAPS
+  ENCOUNTER_HEDGE_TRAPS
+  ENCOUNTER_TEMPLE_SIEGE
+  ENCOUNTER_FORBIDDEN_PALACE
+  ENCOUNTER_CRYPT_GATE
+  ENCOUNTER_PUGNA_NETHER_REACHES
+  ENCOUNTER_MINING_TRAPS
+  ENCOUNTER_DUNGEON_TRAPS
+  ENCOUNTER_BOSS_ARC_WARDEN
+  ENCOUNTER_BOSS_CLOCKWERK_TINKER
+  ENCOUNTER_BOSS_AMOEBA
+  ENCOUNTER_BOSS_STOREGGA
+  ENCOUNTER_BONUS_LIVESTOCK
+  ENCOUNTER_BONUS_SMASH_CHICKENS
+  ENCOUNTER_BONUS_GALLERY
+  ENCOUNTER_TOXIC_TERRACE
+  ENCOUNTER_HIDDEN_COLOSSEUM
+  ENCOUNTER_FROZEN_RAVINE
+  ENCOUNTER_PALACE_TRAPS
+  ENCOUNTER_ICY_POOLS
+  ENCOUNTER_DEMONIC_WOODS
+  ENCOUNTER_THUNDER_MOUNTAIN
+  ENCOUNTER_FRIGID_PINNACLE
+  ENCOUNTER_VILLAGE_TRAPS
+  ENCOUNTER_FORSAKEN_PIT
+  ENCOUNTER_BURNING_MESA
+  ENCOUNTER_SMASHY_AND_BASHY
+  ENCOUNTER_PUSH_PULL
+  ENCOUNTER_JUNGLE_TRAPS
+  ENCOUNTER_TRANSITION_GATEWAY
+  ENCOUNTER_PRIMAL_BEAST
+  ENCOUNTER_EVENT_MINOR_SHARD_SHOP
+  ENCOUNTER_EVENT_DOOM_LIFE_SWAP
+  ENCOUNTER_EVENT_WARLOCK_LIBRARY
+  ENCOUNTER_EVENT_ALCHEMIST_NEUTRAL_ITEMS
+  ENCOUNTER_EVENT_BREWMASTER_BAR
+  ENCOUNTER_EVENT_LIFE_SHOP
+  ENCOUNTER_EVENT_MORPHLING_ATTRIBUTE_SHIFT
+  ENCOUNTER_EVENT_TINKER_RANGE_RETROFIT
+  ENCOUNTER_EVENT_NAGA_BOTTLE_RUNE
+  ENCOUNTER_EVENT_SLARK
+  ENCOUNTER_EVENT_ZEUS
+  ENCOUNTER_EVENT_LESHRAC
+  ENCOUNTER_EVENT_NECROPHOS
+  ENCOUNTER_EVENT_SMALL_TINY_SHRINK
+  ENCOUNTER_EVENT_BIG_TINY_GROW
+  ENCOUNTER_EVENT_OGRE_MAGI_CASINO
+  ENCOUNTER_SPLITSVILLE
+  ENCOUNTER_AQUA_MANOR
+  ENCOUNTER_JUNGLE_TREK
+}
+
+enum AghanimLabDepthListRewardEnum {
+  REWARD_TYPE_NONE
+  REWARD_TYPE_GOLD
+  REWARD_TYPE_EXTRA_LIVES
+  REWARD_TYPE_TREASURE
+}
+
+type AghanimLabHeroAbilityType {
+  customAbilityId: Short
+  difficulty: AghanimLabMatchDifficultyEnum
+  heroId: Short
+  matchCount: Int
+  pickCount: Int
+  winCount: Int
+}
+
+type AghanimLabHeroCompositionType {
+  difficulty: AghanimLabMatchDifficultyEnum
+  duration: Int
+  heroId1: Short
+  heroId2: Short
+  heroId3: Short
+  heroId4: Short
+  matchCount: Int
+  wilsonScore: Decimal
+  winCount: Int
+}
+
+type AghanimLabHeroWinRateType {
+  difficulty: AghanimLabMatchDifficultyEnum
+  heroId: Short
+  matchCount: Int
+  winCount: Int
+}
+
+type AghanimLabMatchDepthListType {
+  ascensionAbilities: [AghanimLabDepthListAscensionAbilitiesObjectType]
+  selectedElite: Boolean
+  selectedEncounter: AghanimLabDepthListEncounterEnum
+  selectedEncounterEnum: Byte
+  selectedHidden: Boolean
+  selectedReward: AghanimLabDepthListRewardEnum
+  unselectedElite: Boolean
+  unselectedEncounter: AghanimLabDepthListEncounterEnum
+  unselectedHidden: Boolean
+  unselectedReward: AghanimLabDepthListRewardEnum
+}
+
+enum AghanimLabMatchDifficultyEnum {
+  APPRENTICE
+  MAGICIAN
+  SORCERER
+  GRANDMAGUS
+  APEXMAGE
+}
+
+type AghanimLabMatchType {
+  arcaneFragments: Short
+  battlePoints: Short
+  clusterId: Short
+  depth: Byte
+  depthList: [AghanimLabMatchDepthListType]
+  didWin: Boolean
+  difficulty: AghanimLabMatchDifficultyEnum
+  durationSeconds: Short
+  endDateTime: Long
+  gameMode: Byte
+  goldBags: Short
+  id: Long
+  lobbyType: Byte
+  numDeaths: Short
+  numHumanPlayers: Byte
+  numKills: Short
+  players(
+    """
+    The steam account id to include in this query, excluding all results that do not have this steam account id.
+    """
+    steamAccountId: Long
+  ): [AghanimLabPlayerSeasonOneType]
+  regionId: Byte
+  replaySalt: Long
+  score: Int
+  seed: Int
+  startDateTime: Long
+}
+
+enum AghanimLabPlayerBlessingEnum {
+  MODIFIER_BLESSING_AGILITY
+  MODIFIER_BLESSING_ARMOR
+  MODIFIER_BLESSING_ATTACK_SPEED
+  MODIFIER_BLESSING_BASE
+  MODIFIER_BLESSING_BOOK_AGILITY
+  MODIFIER_BLESSING_BOOK_INTELLIGENCE
+  MODIFIER_BLESSING_BOOK_STRENGTH
+  MODIFIER_BLESSING_BOTTLE_UPGRADE
+  MODIFIER_BLESSING_DAMAGE_BONUS
+  MODIFIER_BLESSING_DAMAGE_REFLECT
+  MODIFIER_BLESSING_DETONATION
+  MODIFIER_BLESSING_EVASION
+  MODIFIER_BLESSING_HEALTH_BOOST
+  MODIFIER_BLESSING_INTELLIGENCE
+  MODIFIER_BLESSING_LIFE_STEAL
+  MODIFIER_BLESSING_MAGIC_DAMAGE_BONUS
+  MODIFIER_BLESSING_MAGIC_RESIST
+  MODIFIER_BLESSING_MANA_BOOST
+  MODIFIER_BLESSING_MOVEMENT_SPEED
+  MODIFIER_BLESSING_POTION_ARCANIST
+  MODIFIER_BLESSING_POTION_DRAGON
+  MODIFIER_BLESSING_POTION_ECHO_SLAM
+  MODIFIER_BLESSING_POTION_HEALTH
+  MODIFIER_BLESSING_POTION_MANA
+  MODIFIER_BLESSING_POTION_PURIFICATION
+  MODIFIER_BLESSING_POTION_RAVAGE
+  MODIFIER_BLESSING_POTION_SHADOW_WAVE
+  MODIFIER_BLESSING_POTION_TORRENT
+  MODIFIER_BLESSING_REFRESHER_SHARD
+  MODIFIER_BLESSING_RESPAWN_INVULNERABILITY
+  MODIFIER_BLESSING_RESPAWN_TIME_REDUCTION
+  MODIFIER_BLESSING_RESTORE_MANA
+  MODIFIER_BLESSING_SPELL_LIFE_STEAL
+  MODIFIER_BLESSING_STRENGTH
+  BOTTLE_CHARGES
+  STAT_AGI
+  STAT_INT
+  STAT_STR
+  STAT_DAMAGE
+  STAT_SPELL_AMP
+  STAT_HEALTH
+  STAT_MANA
+  STAT_MAGIC_RESIST
+  STARTING_GOLD
+  PURIFICATION_POTION
+  DEATH_DETONATION
+  POTION_HEALTH
+  POTION_MANA
+  RESPAWN_TIME_REDUCTION
+  BOTTLE_REGEN_DURATION
+  BOTTLE_REGEN_MOVEMENT_SPEED
+  ROSHAN_SHOP_DISCOUNT
+  ORACLE_SHOP_DISCOUNT
+  RESPAWN_INVULNERABILITY
+  RESPAWN_HASTE
+  RESPAWN_ATTACK_SPEED
+  STAT_EVASION
+  UPGRADE_REROLL
+  ELITE_UPGRADE
+  START_TOME
+  BOSS_TOME
+  EXTRA_LIFE
+  MELEE_CLEAVE
+  ATTACK_RANGE
+  PROJECTILE_SPEED
+  CAST_RANGE
+  DAMAGE_ON_STUNNED
+  REGEN_AROUND_ALLIES
+  DEBUFF_DURATION_INCREASE
+  LOW_HP_OUTGOING_DAMAGE
+}
+
+type AghanimLabPlayerBlessingObjectType {
+  type: AghanimLabPlayerBlessingEnum
+  value: Short
+}
+
+type AghanimLabPlayerDepthListType {
+  goldBags: Short
+  kills: Short
+  level: Byte
+  networth: Int
+  numDeaths: Short
+  rarity: Byte
+  selectedRewardAbility(
+    """
+    The language id to include in this query, excluding all results that do not have this language.
+    """
+    langaugeId: Int
+  ): AbilityCustomGameType
+  selectedRewardAbilityId: Short
+  selectedRewardImageAbilityId: Short
+  unSelectedRewardAbility1(
+    """
+    The language id to include in this query, excluding all results that do not have this language.
+    """
+    langaugeId: Int
+  ): AbilityCustomGameType
+  unSelectedRewardAbility2(
+    """
+    The language id to include in this query, excluding all results that do not have this language.
+    """
+    langaugeId: Int
+  ): AbilityCustomGameType
+  unSelectedRewardAbilityId1: Short
+  unSelectedRewardAbilityId2: Short
+}
+
+type AghanimLabPlayerSeasonOneType {
+  arcaneFragments: Short
+  blessings: [AghanimLabPlayerBlessingObjectType]
+  bonusArcaneFragments: Short
+  deaths: Long
+  experiencePerMinute: Short
+  goldBags: Short
+  goldPerMinute: Short
+  goldSpent: Int
+  hero: HeroType
+  heroId: Short
+  isVictory: Boolean!
+  item0Id: Short
+  item1Id: Short
+  item2Id: Short
+  item3Id: Short
+  item4Id: Short
+  item5Id: Short
+  leaverStatus: Byte
+  level: Byte
+  matchId: Long
+  networth: Int
+  neutral0Id: Long
+  neutralItemId: Short
+  numLastHits: Short
+  partyId: Byte
+  playerDepthList: [AghanimLabPlayerDepthListType]
+  playerSlot: Byte
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+}
+
+type AghanimLabRoomType {
+  deathCount: Int
+  difficulty: AghanimLabMatchDifficultyEnum
+  eliteDeathCount: Int
+  eliteMatchCount: Int
+  elitePickCount: Int
+  eliteWinCount: Int
+  encounterId: AghanimLabDepthListEncounterEnum
+  matchCount: Int
+  pickCount: Int
+  winCount: Int
+}
+
+type AssistDetailType {
+  attacker: Short
+  gold: Int
+  positionX: Int
+  positionY: Int
+  subTime: Int
+  target: Short
+  time: Int!
+  xp: Int
+}
+
+enum BasicRegionType {
+  CHINA
+  SEA
+  NORTH_AMERICA
+  SOUTH_AMERICA
+  EUROPE
+}
+
+type BattlepassPredictionHeroType {
+  assistAvg: Float
+  deathAvg: Float
+  experiencePerMinuteAvg: Float
+  hero: HeroType
+  heroId: Short
+  killAvg: Float
+  lastHitAvg: Float
+  matchCount: Int
+  matchCountBanned: Int
+  mostAssists: Int
+  mostDeaths: Int
+  mostKills: Int
+  mostLastHits: Int
+  winRate: Float
+}
+
+type BattlepassPredictionIdValueType {
+  id: Long
+  matchCount: Int
+}
+
+type BattlepassPredictionPlayerType {
+  assistAvg: Float
+  deathAvg: Float
+  goldPerMinuteAvg: Int
+  heroCount: Int
+  killAvg: Float
+  lastHitAvg: Float
+  matchCount: Int
+  mostAssists: Int
+  mostGoldPerMinute: Int
+  mostKills: Int
+  mostLastHits: Int
+  steamAccount: SteamAccountType
+  steamAccountId: Int
+}
+
+type BattlepassPredictionTeamType {
+  gameSecondsAvg: Float
+  heroCount: Int
+  killAvg: Float
+  leastDeaths: Float
+  longestGameSeconds: Int
+  matchCount: Int
+  mostAssists: Float
+  mostKills: Float
+  shortestGameSeconds: Int
+  team: TeamType
+  teamId: Int
+}
+
+type BattlepassPredictionTournamentType {
+  heroesBanned: [BattlepassPredictionIdValueType]
+  heroesPicked: [BattlepassPredictionIdValueType]
+  longestGame: [BattlepassPredictionIdValueType]
+  soloAssists: [BattlepassPredictionIdValueType]
+  soloDeaths: [BattlepassPredictionIdValueType]
+  soloGoldPerMinute: [BattlepassPredictionIdValueType]
+  soloKills: [BattlepassPredictionIdValueType]
+  totalKills: [BattlepassPredictionIdValueType]
+}
+
+type BlogType {
+  bannerImageUrl: String!
+  captainJackIdentityId: Guid
+  data: String!
+  id: Byte
+  link: String!
+  liveDateTime: DateTime
+  title: String!
+}
+
+enum BuildingType {
+  FORT
+  TOWER
+  BARRACKS
+  HEALER
+  OUTPOST
+}
+
+type BuyBackDetailType {
+  cost: Int!
+  deathTimeRemaining: Int!
+  heroId: Short
+  time: Int!
+}
+
+scalar Byte
+
+type CaptainJackIdentityApiApplicationType {
+  apiKey: String
+  captainJackIdentityId: Guid
+  description: String
+  discordAddress: String
+  emailAddress: String
+  isApproved: Boolean
+  issuer: String
+  matomoReferenceToken: String
+  secretKey: String
+  tokenType: StratzApiType
+  websiteAddress: String
+}
+
+type CaptainJackIdentityPrivateProfileType {
+  captainJackIdentityId: Guid
+  dailyEmail: Boolean!
+  email: String
+  emailHour: Byte
+  emailLevel: Byte
+  emailValidationCode: String
+  facebook: String
+  feedLevel: Byte
+  isAdmin: Boolean
+  isEmailValidated: Boolean!
+  languageId: Byte
+  lastDailyEmail: Long
+  lastLeagueDailyEmail: Long
+  lastMonthlyEmail: Long
+  lastProCircuitDailyEmail: Long
+  lastReadFeedTime: Long
+  lastSeen: Long
+  lastTeamDailyEmail: Long
+  lastWeeklyEmail: Long
+  monthlyEmail: Boolean!
+  name: String
+  premiumEndDate: Long
+  proCircuitEmailLevel: Byte
+  proCircuitFeedLevel: Byte
+  rosh(request: ROSHMatchesRequestType): [ROSHCaptainJackIdentityStatDifficultyType]
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+  themeType: Byte
+  twitch: String
+  twitter: String
+  unsubscribeCode: String
+  weeklyEmail: Boolean!
+  youTube: String
+}
+
+input CaptainJackIdentityProfileUpdateRequestType {
+  """Whether daily emails are enabled for the user."""
+  dailyEmail: Boolean
+
+  """The user's email."""
+  email: String
+
+  """The user's preferred email hour."""
+  emailHour: Byte
+
+  """The user's email level."""
+  emailLevel: Byte
+
+  """The user's feed level."""
+  feedLevel: Byte
+
+  """Whether the user's Stratz profile is public."""
+  isStratzPublic: Boolean
+
+  """The user's preferred language."""
+  language: LanguageEnum
+
+  """Whether monthly emails are enabled for the user."""
+  monthlyEmail: Boolean
+
+  """The user's pro circuit email level."""
+  proCircuitEmailLevel: Byte
+
+  """The user's pro circuit feed level."""
+  proCircuitFeedLevel: Byte
+
+  """The user's theme type."""
+  themeType: Byte
+
+  """Whether weekly emails are enabled for the user."""
+  weeklyEmail: Boolean
+}
+
+type CaptainJackIdentityPublicProfileType {
+  captainJackIdentityId: Guid
+  facebook: String
+  isAdmin: Boolean
+  name: String
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+  twitch: String
+  twitter: String
+  youTube: String
+}
+
+type ClusterType {
+  """
+  ClusterId which determines in which region a match was played. One region has
+  multiple clusters. When selecting your region in the Dota 2 client, a random
+  cluster is provided to you for each match for load balancing purposes.
+  """
+  id: Int
+
+  """RegionId gives the exact geographical area where the match is played."""
+  regionId: Short
+}
+
+type ConstantQuery {
+  """Find ability details."""
+  abilities(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    gameVersionId: Short
+
+    """
+    The language id to include in this query, excluding all results that do not have this language.
+    """
+    language: LanguageEnum
+  ): [AbilityType]
+
+  """Find ability details by ability id. id is a required input field."""
+  ability(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    gameVersionId: Short
+
+    """
+    The ability id to include in this query, excluding all results that do not have this ability.
+    """
+    id: Int!
+
+    """
+    The language id to include in this query, excluding all results that do not have this language.
+    """
+    language: LanguageEnum
+  ): AbilityType
+  casters: [SteamAccountType]
+
+  """
+  Provided directly from Dota 2 Region files, the cluster is the geographically breakdown of where the game is played.
+  """
+  clusters: [ClusterType]
+
+  """
+  Find all abilities that are used in custom events. For example Aghnims Labyrinth.
+  """
+  customAbilities(
+    """
+    The language id to include in this query, excluding all results that do not have this language.
+    """
+    languageId: LanguageEnum
+  ): [AbilityCustomGameType]
+  facets(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    gameVersionId: Short
+
+    """
+    The language id to include in this query, excluding all results that do not have this language.
+    """
+    language: LanguageEnum
+  ): [FacetType]
+
+  """
+  Returns a list of game mode types which is directly supplied by Dota 2. Matches API call will have a input for this value.
+  """
+  gameModes: [GameModeType]
+
+  """
+  Find game version details by game version id. id is a required input field.
+  """
+  gameVersion(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    id: Short!
+  ): GameVersionType
+
+  """Find game version details."""
+  gameVersions: [GameVersionType]
+  hero(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    gameVersionId: Short
+
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    id: Short!
+
+    """
+    The language id to include in this query, excluding all results that do not have this language.
+    """
+    language: LanguageEnum
+  ): HeroType
+  heroes(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    gameVersionId: Short
+
+    """
+    The language id to include in this query, excluding all results that do not have this language.
+    """
+    language: LanguageEnum
+  ): [HeroType]
+
+  """Find item details by item id. id is a required input field."""
+  item(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    gameVersionId: Short
+
+    """
+    The item id to include in this query, excluding all results that do not have this item.
+    """
+    id: Int!
+
+    """
+    The language id to include in this query, excluding all results that do not have this language.
+    """
+    language: LanguageEnum
+  ): ItemType
+
+  """Find item details by item id. id is a required input field."""
+  items(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    gameVersionId: Short
+
+    """
+    The language id to include in this query, excluding all results that do not have this language.
+    """
+    language: LanguageEnum
+  ): [ItemType]
+
+  """
+  Returns a list of lobby types which are mirrored from the Dota 2 client.
+  """
+  lobbyTypes: [LobbyTypeType]
+
+  """
+  Find all modifiers that are used in the game. If you find a bug on a modifier,
+  let us know as we have to control this ourselves.
+  """
+  modifiers(
+    """
+    The amount of data to skip before collecting your query. This is useful for Paging.
+    """
+    skip: Int
+
+    """
+    The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+    """
+    take: Int
+  ): [ModifierType]
+
+  """Find npc details by npc id. id is a required input field."""
+  npc(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    gameVersionId: Short
+
+    """
+    The npc id to include in this query, excluding all results that do not have this npc.
+    """
+    id: Short!
+  ): NpcType
+
+  """Find npc details."""
+  npcs(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    gameVersionId: Short
+  ): [NpcType]
+
+  """
+  Find all patch notes for each item and ability. These are found when you hover over each object in-game.
+  """
+  patchNotes(
+    """
+    The game version id to include in this query, excluding all results that do not have this game version.
+    """
+    gameVersionId: Short
+
+    """
+    The language id to include in this query, excluding all results that do not have this language.
+    """
+    languageId: LanguageEnum
+  ): [PatchNoteLanguageType]
+  popularTeamIds: [TeamType]
+
+  """Find all players who Valve qualifies as a Pro Player or Streamer."""
+  proSteamAccounts: [ProSteamAccountType]
+
+  """Returns a list of region details and an Id for reference."""
+  regions: [RegionType]
+
+  """List of all the roles types for heroes."""
+  roles: [RoleType]
+  tiWinners: [SteamAccountType]
+}
+
+enum Damage {
+  UNKNOWN
+  PHYSICAL
+  MAGICAL
+  PURE
+}
+
+"""
+The `DateTime` scalar type represents a date and time. `DateTime` expects
+timestamps to be formatted in accordance with the
+[ISO-8601](https://en.wikipedia.org/wiki/ISO_8601) standard.
+"""
+scalar DateTime
+
+type DeathDetailType {
+  assist: [Int]
+  attacker: Short
+  byAbility: Short
+  byItem: Short
+  goldFed: Int
+  goldLost: Int
+  hasHealAvailable: Boolean
+  isAttemptTpOut: Boolean
+  isBurst: Boolean
+  isDieBack: Boolean
+  isEngagedOnDeath: Boolean
+  isFeed: Boolean
+  isFromIllusion: Boolean
+  isTracked: Boolean
+  isWardWalkThrough: Boolean
+  positionX: Int
+  positionY: Int
+  reliableGold: Int
+  target: Short
+  time: Int!
+  timeDead: Int
+  unreliableGold: Int
+  xpFed: Int
+}
+
+scalar Decimal
+
+input DeleteProSteamAccountRequestType {
+  name: String
+  realName: String
+  steamAccountId: Long
+}
+
+type DireTideCustomGameHeroWinDayType {
+  candyScored: Int!
+  day: Long!
+  heroId: Short!
+  matchCount: Int!
+  winCount: Int!
+}
+
+type DireTideCustomGameMatchType {
+  candyLost: Short
+  candyPickedUp: Short
+  candyScored: Short
+  clusterId: Short
+  didRadiantWin: Boolean
+  direCandyScored: Short
+  durationSeconds: Short
+  endDateTime: Long
+  id: Long
+  players(
+    """
+    The steam account id to include in this query, excluding all results that do not have this steam account id.
+    """
+    steamAccountId: Long
+  ): [DireTideCustomGamePlayerType]
+  radiantCandyScored: Short
+  replaySalt: Long
+  startDateTime: Long
+}
+
+type DireTideCustomGamePlayerType {
+  assists: Byte
+  backpack0Id: Short
+  backpack1Id: Short
+  backpack2Id: Short
+  candyLost: Short
+  candyPickedUp: Short
+  candyScored: Short
+  deaths: Byte
+  goldPerMinute: Short
+  goldSpent: Int
+  hero: HeroType
+  heroDamage: Int
+  heroHealing: Int
+  heroId: Short
+  isVictory: Boolean!
+  item0Id: Short
+  item1Id: Short
+  item2Id: Short
+  item3Id: Short
+  item4Id: Short
+  item5Id: Short
+  kills: Byte
+  leaverStatus: Byte
+  level: Byte
+  matchId: Long
+  networth: Int
+
+  """
+  The item id of the dedicated neutral item slot (7.24 and after). From game
+  versions 7.23 to 7.24, this was the BackPack3Id (the 4th backpack slot item id).
+  """
+  neutral0Id: Short
+  numLastHits: Short
+  partyId: Byte
+  playerSlot: Byte
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+}
+
+type DotaMutation {
+  admin: AdminMutation
+  retryMatchDownload(
+    """
+    The id of the Dota match to include in this query, excluding all results that do not include this id.
+    """
+    matchId: Long!
+  ): Boolean
+  rosh: ROSHMutation
+  user: DotaUserMutation
+  yogurt: YogurtMutation
+}
+
+type DotaNextQuery {
+  """
+  Used by Overwolf application DotaNext (previously called DotaPlus) to provide data to its users.
+  """
+  ally(
+    """
+    A steam account id found on your team to include in this query, excluding
+    all results that do not include this steam account id found on your team.
+    """
+    matchSteamAccountId: Long!
+
+    """
+    An array of steam account ids to limit the query to only return matches with these steam account ids.
+    """
+    steamAccountIds: [Long]!
+  ): [DotaNextWithAllyType]
+
+  """
+  Used by Overwolf application DotaNext (previously called DotaPlus) to provide data to its users.
+  """
+  enemy(
+    """
+    A steam account id found on your team to include in this query, excluding
+    all results that do not include this steam account id found on your team.
+    """
+    matchSteamAccountId: Long!
+
+    """
+    An array of steam account ids to limit the query to only return matches with these steam account ids.
+    """
+    steamAccountIds: [Long]!
+  ): [DotaNextWithAllyType]
+
+  """
+  Used by Overwolf application DotaNext (previously called DotaPlus) to provide data to its users.
+  """
+  playerHero(
+    """
+    An array of game mode ids to include in this query, excluding all results that do not include one of these game modes.
+    """
+    gameModeIds: Byte!
+
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    heroId: Short
+
+    """
+    An array of item ids to include in this query, excluding all results that do not include one of these item ids.
+    """
+    limitByItemIds: Int!
+
+    """
+    An array of lobby type ids to include in this query, excluding all results that do not include one of these lobby types.
+    """
+    lobbyTypeIds: Byte!
+
+    """
+    The start DateTime of the Dota match(es) to include in this query, represented in unix seconds.
+    """
+    startDateTime: Long!
+
+    """
+    An array of steam account ids to limit the query to only return matches with these steam account ids.
+    """
+    steamAccountIds: Long!
+  ): [[MatchPlayerItemPurchaseEventType]]
+}
+
+type DotaNextWithAllyType {
+  lifetimeMatchCount: Int
+  lifetimeWinMatchCount: Int
+  steamAccountId: Long
+}
+
+type DotaPlusWeekType {
+  active: Int
+  expired: Int
+  week: Int
+}
+
+type DotaQuery {
+  """Queries used to query constants in Dota."""
+  constants: ConstantQuery
+
+  """
+  For getting access to one specific Guild which was used at the start of TI10 Compendium.
+  """
+  guild(
+    """
+    A guild id to include in this query, excluding all results that do not have this guild id.
+    """
+    id: Int!
+  ): GuildType
+
+  """Queries used to gain insights into hero data and statistics."""
+  heroStats: HeroStatsQuery
+
+  """Queries used to get leaderboard information."""
+  leaderboard: LeaderboardQuery
+
+  """Find league details by league Id. Id is a required field."""
+  league(
+    """
+    A league id to include in this query, excluding all results that do not have this league id.
+    """
+    id: Int!
+  ): LeagueType
+
+  """Find league details by searching for leagues using a LeagueRequest."""
+  leagues(request: LeagueRequestType!): [LeagueType]
+
+  """Queries used to find live match data."""
+  live: LiveQuery
+
+  """Find match details by the match id. id is a required input field."""
+  match(
+    """
+    The id of the Dota match to include in this query, excluding all results that do not include this id.
+    """
+    id: Long!
+  ): MatchType
+
+  """Find match details for each match id. ids is a required input field."""
+  matches(
+    """An array of Dota match ids to include in this query."""
+    ids: [Long]!
+  ): [MatchType]
+
+  """Find player details by steam account id. id is a required input field."""
+  player(
+    """
+    The steam account id to include in this query, excluding all results that do not have this steam account id.
+    """
+    steamAccountId: Long!
+  ): PlayerType
+
+  """
+  Find player details for each steam account id. ids is a required input field.
+  """
+  players(
+    """
+    An array of steam account ids to limit the query to only return matches with these steam account ids.
+    """
+    steamAccountIds: [Long]!
+  ): [PlayerType]
+
+  """Queries used to populate Stratz Plus."""
+  plus: PlusQuery
+
+  """Stratz specific queries."""
+  stratz: StratzQuery
+
+  """
+  Find player details for each steam account id. ids is a required input field.
+  """
+  team(
+    """
+    A team id to include in this query, excluding all results that do not have this team id.
+    """
+    teamId: Int!
+  ): TeamType
+
+  """
+  Results in a list of team objects that contain data about them and their players.
+  """
+  teams(
+    """
+    A team id to include in this query, excluding all results that do not have this team id.
+    """
+    teamIds: [Int]!
+  ): [TeamType]
+
+  """Queries used by 3rd party applications."""
+  vendor: VendorQuery
+
+  """
+  Queries used for Stratz Yogurt - users won't be able to access these calls until they have access to the app.
+  """
+  yogurt: YogurtQuery
+}
+
+type DotaSubscription {
+  feedLive: LiveEventType
+  matchCount: TotalMatchCountType
+  matchLive(matchId: Long!): MatchLiveType
+  matchLiveLeague(leagueId: Int!): MatchLiveType
+  playerCount: TotalPlayerCountType
+}
+
+type DotaUserMutation {
+  applyStratzApiKey(
+    description: String!
+
+    """A users Discord full Identity name."""
+    discordAddress: String!
+
+    """
+    The desired email address of the match replay upload team. Cannot be blank or whitespace.
+    """
+    emailAddress: String!
+
+    """There are two type of API Tokens, Data Collector and MultiKey"""
+    tokenType: StratzApiType!
+
+    """A user website where the data can be seen."""
+    websiteAddress: String!
+  ): Boolean
+
+  """
+  If a user moves from annoymous to public, this will turn it on instantly for them.
+  """
+  checkPublicDotaAccount: Boolean
+
+  """Update your user to (un)follow a specific LeagueId"""
+  followLeague(
+    """
+    A league id to include in this query, excluding all results that do not have this league id.
+    """
+    leagueId: Int!
+  ): Boolean
+
+  """Update your user to (un)follow a specific SteamAccountId"""
+  followPlayer(
+    """The steam account of the person you wish to (un)follow."""
+    steamAccountId: Long!
+  ): Boolean
+
+  """Marks the user's LastReadFeedTime to the current time."""
+  readAllFeed: Boolean
+  unfollowLeague(
+    """
+    A league id to include in this query, excluding all results that do not have this league id.
+    """
+    leagueId: Int!
+  ): Boolean
+
+  """Update your user to (un)follow a specific SteamAccountId"""
+  unfollowPlayer(
+    """The steam account of the person you wish to (un)follow."""
+    steamAccountId: Long!
+  ): Boolean
+
+  """Update your user to unsubscribe from Stratz emails."""
+  unsubscribeEmail(code: Guid!): Boolean
+
+  """
+  Updates every user you are following.  This should be handled with care, as
+  this overrides all your predefinded user specific settings with these settings.
+  """
+  updateAllFollowing(
+    """
+    The updated returned object from /user. Only updates ThemeType, LanguageId, Email and Feed/Email Settings.
+    """
+    request: UpdateFollowerRequestType!
+  ): Boolean
+
+  """Update your user to (un)follow a specific SteamAccountId"""
+  updateFollowing(
+    """The steam account of the person you wish to (un)follow."""
+    followedSteamAccountId: Long!
+
+    """
+    The updated returned object from /user. Only updates ThemeType, LanguageId, Email and Feed/Email Settings.
+    """
+    request: UpdateFollowerRequestType!
+  ): Boolean
+
+  """
+  Gets more in-depth information about the person you are following.  This is a
+  user specific request, and you can only edit yourself.
+  """
+  updateFollowingFavorite(
+    """The steam account of the person you wish to (un)follow."""
+    followedSteamAccountId: Long!
+
+    """Should the user become a favorite."""
+    isFavorite: Boolean!
+  ): Boolean
+
+  """Updates the logged in user information profile."""
+  updateProfile(
+    """
+    The updated returned object from /user. Only updates ThemeType, LanguageId, Email and Feed/Email Settings.
+    """
+    request: CaptainJackIdentityProfileUpdateRequestType!
+  ): Boolean
+
+  """Validates a user email address if the password id is correct."""
+  validateEmail(
+    """The password number that was sent via email."""
+    code: Guid!
+  ): Boolean
+}
+
+type ExperienceDetailType {
+  amount: Int!
+  positionX: Int
+  positionY: Int
+  reason: XpReason
+  time: Int!
+}
+
+type FacetLanguageType {
+  description: String
+  displayName: String
+}
+
+type FacetType {
+  color: String
+  gradientId: Short
+  icon: String
+  id: Short
+  language: FacetLanguageType
+  name: String
+}
+
+enum FeatEnum {
+  RAMPAGE
+  WIN_STREAK
+  HIGH_IMP
+  DOTA_ACCOUNT_LEVEL
+}
+
+type FeatType {
+  hero: HeroType
+  heroId: Int
+  match: MatchType
+  matchId: Long
+  type: FeatEnum!
+  value: Int
+}
+
+type FeedResponseType {
+  attackAnimationPoint: DateTime
+  count: Int
+  data: [FeedType]
+}
+
+type FeedType {
+  date: Long
+  didWin: Boolean
+  heroId: Int!
+  league: LeagueType
+  matchId: Long
+  steamAccount: SteamAccountType
+  targetSteamAccountId: Long
+  type: Byte
+  value: Int!
+}
+
+input FilterAghanimLabHeroCompositionRequestType {
+  """The base level of difficulty"""
+  difficulty: AghanimLabMatchDifficultyEnum!
+
+  """If the return should be ordered by Ascending or Desending order."""
+  orderDirection: FilterOrder
+
+  """
+  The amount of data to skip before collecting your query. This is useful for Paging.
+  """
+  skip: Int
+
+  """
+  The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+  """
+  take: Int
+}
+
+enum FilterAghanimLabMatchOrderBy {
+  DURATION
+  END_DATE_TIME
+}
+
+input FilterAghanimLabMatchRequestType {
+  """
+  The game must of been played after this set time. In Unix Time Stamp Format.
+  """
+  createdAfterDateTime: Long
+
+  """
+  The game must of been played before this set time. In Unix Time Stamp Format.
+  """
+  createdBeforeDateTime: Long
+
+  """How far into the game (levels) they completed."""
+  depth: Byte
+
+  """Required that the team playing the game won."""
+  didWin: Boolean
+
+  """The base level of difficulty"""
+  difficulty: AghanimLabMatchDifficultyEnum
+
+  """Return Matches that only include the set of Match Ids provided."""
+  matchIds: [Long]
+
+  """The team had to make it at least this far (level)."""
+  minDepth: Byte
+
+  """The order in which the data returned will be sorted by."""
+  orderBy: FilterAghanimLabMatchOrderBy
+
+  """If the return should be ordered by Ascending or Desending order."""
+  orderDirection: FilterOrder
+
+  """The max must be played in this list of regions"""
+  regionIds: [Byte]
+
+  """
+  To date there are two seasons of Aghanim Labyrinth. Season 1 is the Year 2020 and Season 2 is 2021.
+  """
+  seasonId: Byte
+
+  """
+  The amount of data to skip before collecting your query. This is useful for Paging.
+  """
+  skip: Int
+
+  """Return matches that only include this single player."""
+  steamAccountId: Long
+
+  """
+  The amount to have returned in your query. The maximum of this is always dynamic. Limit : 100
+  """
+  take: Int
+}
+
+enum FilterDireTide2020CustomGameMatchOrderBy {
+  CANDY_SCORED
+  END_DATE_TIME
+}
+
+input FilterDireTideCustomMatchRequestType {
+  """The order in which the data returned will be sorted by."""
+  orderBy: FilterDireTide2020CustomGameMatchOrderBy
+
+  """If the return should be ordered by Ascending or Desending order."""
+  orderDirection: FilterOrder
+
+  """
+  The amount of data to skip before collecting your query. This is useful for Paging.
+  """
+  skip: Int
+
+  """
+  The steam account id to include in this query, excluding all results that do not have this steam account id.
+  """
+  steamAccountId: Long
+
+  """
+  The amount to have returned in your query. The maximum of this is always dynamic. Limit : 20
+  """
+  take: Int
+}
+
+input FilterHeroRampageType {
+  """Only return matches after this match id. Can be used instead of Skip."""
+  after: Long
+
+  """Only return matches before this match id. Can be used instead of Skip."""
+  before: Long
+
+  """
+  An array of rank ids to include in this query, excluding all results that do
+  not include one of these ranks. The value ranges from 0-8 with 0 being unknown
+  MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+  """
+  bracketBasicIds: [RankBracketBasicEnum]
+
+  """
+  The hero id to include in this query, excluding all results that do not include this hero.
+  """
+  heroId: Short!
+
+  """
+  The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+  """
+  take: Int!
+}
+
+enum FilterHeroWinRequestGroupBy {
+  HERO_ID
+  ALL
+  HERO_ID_DURATION_MINUTES
+  TIME
+  HERO_ID_POSITION_BRACKET
+}
+
+enum FilterLeaderboardGuildOrderBy {
+  BATTLE_PASS_LEVELS
+  MEMBER_COUNT
+  POINTS
+  ID
+  PREVIOUS_WEEK_RANK
+  RANK
+}
+
+input FilterLeaderboardGuildRequestType {
+  """The guild was created after this date time (in Unix TimeStamp)."""
+  createdAfterDateTime: Long
+
+  """The guild was created before this date time (in Unix TimeStamp)."""
+  createdBeforeDateTime: Long
+
+  """If the guild is current set to 50 members."""
+  isFull: Boolean
+
+  """If anyone is able to join the guild."""
+  isUnlocked: Boolean
+
+  """The language required to join the guild."""
+  language: Byte
+
+  """The max amount of members a guild can have."""
+  maxMemberCount: Byte
+
+  """The rank required to join the guild."""
+  maxRequiredRank: Long
+
+  """The amount of members a guild must have."""
+  memberCount: Byte
+
+  """The minimum amount of members a guild must have."""
+  minMemberCount: Byte
+
+  """The rank required to join the guild."""
+  minRequiredRank: Long
+
+  """If the return should be ordered by Ascending or Desending order."""
+  order: FilterOrder
+
+  """What field to order the data by. Enum values."""
+  orderBy: FilterLeaderboardGuildOrderBy
+
+  """What field to order the data by. Enum values."""
+  region: Byte
+
+  """
+  The amount of data to skip before collecting your query. This is useful for Paging.
+  """
+  skip: Int
+
+  """
+  The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+  """
+  take: Int
+}
+
+input FilterLeaderboardHeroRequestType {
+  """
+  An array of rank ids to include in this query, excluding all results that do
+  not include one of these ranks. The value ranges from 0-8 with 0 being unknown
+  MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+  """
+  bracketIds: [RankBracket]
+
+  """
+  An array of hero ids to include in this query, excluding all results that do not include one of these heroes.
+  """
+  heroIds: [Short]
+
+  """
+  The amount of data to skip before collecting your query. This is useful for Paging.
+  """
+  skip: Int
+
+  """
+  The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+  """
+  take: Int!
+}
+
+enum FilterLeaderboardOrder {
+  RECENT
+  LEVEL
+  FIRST
+}
+
+enum FilterMatchGroupOrderByEnum {
+  MATCH_COUNT
+  WIN_COUNT
+}
+
+input FilterMatchReplayUploadRequestType {
+  byGameMode: [Int]
+  byGameVersion: [Int]
+  byHeroId: [Short]
+  byLeagueId: Int
+  byLobbyType: [Int]
+  byMatchId: String
+  byMatchIds: [Long]
+  byMatchUploadFileName: String
+  byMatchUploadUploaderCaptainJackId: Guid
+  bySeriesId: String
+  bySeriesIds: [Long]
+  bySteamAccountId: Long
+  bySteamAccountIds: [Long]
+  byTeamId: Int
+  endDateTime: Long
+  filterPosition: MatchPlayerPositionType
+  filterPositionIsUs: Boolean
+  filterPositionOrder: [MatchPlayerTeamPickOrderType]
+  firstPick: Boolean
+  isActive: Boolean
+  isComplete: Boolean
+  isLeague: Boolean
+  isRadiant: Boolean
+  isRadiantFirstPick: Boolean
+  isValidated: Boolean
+  isVictory: Boolean
+  maxDuration: String
+  maxGameVersionId: String
+  minDuration: String
+  minGameVersionId: String
+
+  """
+  The amount of data to skip before collecting your query. This is useful for Paging.
+  """
+  skip: Int
+  startDateTime: Long
+
+  """
+  The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+  """
+  take: Int
+  withEnemyBannedHeroId: [Short]
+  withEnemyHeroId: [Short]
+  withEnemySteamAccount: [Long]
+  withFriendBannedHeroId: [Short]
+  withFriendHeroId: [Short]
+}
+
+enum FilterOrder {
+  ASC
+  DESC
+}
+
+enum FilterOrderBy {
+  LAST_MATCH_TIME
+  ID
+  NONE
+  START_DATE_THEN_TIER
+  LAST_MATCH_TIME_THEN_TIER
+}
+
+enum FilterPlayerTeammateEnum {
+  WITH
+  AGAINST
+}
+
+input FilterSearchRequestType {
+  """
+  The minimum amount of time in which a user must have played a game to be
+  allowed inside the search query. A unix timestamp.
+  """
+  lastMatchPlayedAgo: Long
+
+  """
+  The leaderboard is split into 4 regions. The user must appear in this
+  region(s) for them to be allowed inside the search query.
+  """
+  leaderboardRegionIds: [Byte]
+
+  """
+  When searching for a league, the tier the league must be in. Tiers: Amateur =
+  1, Professional = 2, Premium = 3, Pro Circuit = 4, Main Event = 5
+  """
+  leagueTierIds: [LeagueTier]
+
+  """
+  The maximum rank a player must have to be allowed inside the search query.
+  """
+  maximumRank: Int
+
+  """
+  The minimum rank a player must have to be allowed inside the search query.
+  """
+  minimumRank: Int
+
+  """
+  The term used to define the search parameters. Minimum input is 2 characters.
+  """
+  query: String!
+
+  """
+  Searching our entire database can take time. If you already know what your
+  searching for you, you can limit the query down to a set of specific types. (0
+  - Playuers, 1 - Matches, 2 - Leagues, 3 - Teams, 4 - ProPlayers, 5 - Casters).
+  Default is all types.
+  """
+  searchType: [SearchEnum]
+
+  """
+  The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+  """
+  take: Int
+
+  """
+  When searching for a team, only return results of those teams of which are considered Professionals.
+  """
+  teamIsPro: Boolean
+}
+
+input FilterSeasonLeaderboardRequestType {
+  countryCode: String
+  heroId: Short
+  leaderBoardDivision: LeaderboardDivision
+  position: MatchPlayerPositionType
+  query: String
+  teamId: Int
+}
+
+input FilterSeriesRequestType {
+  """
+  The amount of data to skip before collecting your query. This is useful for Paging.
+  """
+  skip: Int
+
+  """
+  The amount to have returned in your query. The maximum of this is always dynamic. Limit : 20
+  """
+  take: Int
+}
+
+enum FindMatchPlayerGroupBy {
+  HERO
+  FACTION
+  KILLS
+  DEATHS
+  ASSISTS
+  IS_LEAVER
+  LEVEL
+  IS_PARTY
+  IS_RANDOM
+  LANE
+  ROLE
+  IS_INTENTIONAL_FEEDING
+  AWARD
+  ROAM_LANE
+  IS_VICTORY
+  DURATION_MINUTES
+  CLUSTER
+  REGION
+  LOBBY_TYPE
+  IS_LEAGUE
+  IS_SERIES
+  GAME_MODE
+  IS_STATS
+  GAME_VERSION
+  TEAM
+  HERO_PERFORMANCE
+  STEAM_ACCOUNT_ID
+  STEAM_ACCOUNT_ID_HERO_ID
+  STEAM_ACCOUNT_ID_WITH_TEAM
+  STEAM_ACCOUNT_ID_HERO_ID_WITH_TEAM
+  STEAM_ACCOUNT_ID_AGAINST_TEAM
+  STEAM_ACCOUNT_ID_HERO_ID_AGAINST_TEAM
+  LEAGUE_ID
+  POSITION
+  DATE_DAY
+  TOTAL_KILLS
+  GOLD_PER_MINUTE
+  DATE_DAY_HERO
+  HOUR
+}
+
+enum FindMatchPlayerList {
+  ALL
+  SINGLE
+  WITH
+  AGAINST
+}
+
+enum FindMatchPlayerOrderBy {
+  DESC
+  ASC
+}
+
+type FollowerType {
+  captainJackIdentityId: Guid
+  captainJackIdentityProfile: CaptainJackIdentityPublicProfileType
+  dailyEmail: Boolean
+  didManualUpdate: Boolean!
+  emailLevel: Byte
+  feedLevel: Byte
+  isFavorite: Boolean
+  lastEmail: Long
+  monthlyEmail: Boolean
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+  weeklyEmail: Boolean
+}
+
+enum GameModeEnumType {
+  NONE
+  ALL_PICK
+  CAPTAINS_MODE
+  RANDOM_DRAFT
+  SINGLE_DRAFT
+  ALL_RANDOM
+  INTRO
+  THE_DIRETIDE
+  REVERSE_CAPTAINS_MODE
+  THE_GREEVILING
+  TUTORIAL
+  MID_ONLY
+  LEAST_PLAYED
+  NEW_PLAYER_POOL
+  COMPENDIUM_MATCHMAKING
+  CUSTOM
+  CAPTAINS_DRAFT
+  BALANCED_DRAFT
+  ABILITY_DRAFT
+  EVENT
+  ALL_RANDOM_DEATH_MATCH
+  SOLO_MID
+  ALL_PICK_RANKED
+  TURBO
+  MUTATION
+  UNKNOWN
+}
+
+type GameModeType {
+  id: Short
+  name: String
+}
+
+type GameVersionType {
+  asOfDateTime: Long
+  id: Short
+  name: String
+}
+
+type GoldDetailType {
+  amount: Int!
+  isValidForStats: Boolean
+  npcId: Int
+  reason: GoldReason
+  time: Int!
+}
+
+enum GoldReason {
+  OTHER
+  DEATH
+  BUY_BACK
+  ABADONS
+  SELLS
+  STRUCTURES
+  HEROES
+  CREEPS
+  NEUTRAL
+  ROSHAN
+  COURIERS
+  BOUNTY
+  DOOM_DEVOURER
+  WARD_DESTRUCTION
+  COURIERS_2
+}
+
+scalar Guid
+
+type GuildMemberType {
+  guild: GuildType
+  guildId: Int
+  imp: Int
+  joinDateTime: Long
+  matchCount: Int
+  steamAccount: SteamAccountType
+  steamAccountId: Int
+  winCount: Int
+}
+
+type GuildType {
+  createdDateTime: Long
+  currentPercentile: Byte
+  description: String
+  flags: Int
+  id: Int
+  language: Byte
+  lastUpdateDateTime: Long
+  logo: String
+  matches(
+    """
+    The amount of data to skip before collecting your query. This is useful for Paging.
+    """
+    skip: Int
+
+    """
+    The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+    """
+    take: Int
+  ): [MatchType]
+  memberCount: Byte
+  members: [GuildMemberType]
+  motd: String
+  name: String
+  pastWeeklyPercentile: Byte
+  pastWeeklyRank: Int
+  pattern: Byte
+  points: Int
+  primaryColor: Byte
+  rank: Byte
+  region: Byte
+  requiredRank: Byte
+  secondaryColor: Byte
+  tag: String
+  totalBattlePassLevels: Int
+}
+
+type HealDetailType {
+  attacker: Short
+  byAbility: Short
+  byItem: Short
+  target: Short
+  time: Int!
+  value: Int
+}
+
+type HeroAbilityMaxType {
+  abilityId: Int
+  bracketBasicIds: RankBracketBasicEnum
+  heroId: Int!
+  level: Int
+  matchCount: Long
+  position: MatchPlayerPositionType
+  week: Int!
+  winCount: Long
+}
+
+type HeroAbilityMinType {
+  abilityId: Int
+  bracketBasicIds: RankBracketBasicEnum
+  heroId: Int!
+  level: Int
+  matchCount: Long
+  position: MatchPlayerPositionType
+  week: Int!
+  winCount: Long
+}
+
+type HeroAbilityTalentType {
+  abilityId: Int!
+  bracketBasicIds: RankBracketBasicEnum
+  heroId: Int!
+  matchCount: Long!
+  position: MatchPlayerPositionType
+  time: Long
+  timeAverage: Decimal
+  week: Int!
+  winCount: Long!
+  winsAverage: Decimal
+}
+
+type HeroAbilityType {
+  ability(
+    """
+    The language id to include in this query, excluding all results that do not have this language.
+    """
+    language: LanguageEnum
+  ): AbilityType
+  abilityId: Short!
+  gameVersionId: Short!
+  slot: Byte!
+}
+
+type HeroBanType {
+  bracketBasicIds: RankBracketBasicEnum
+  day: Int
+  heroId: Short
+  matchCount: Long
+  winCount: Long
+}
+
+type HeroDamageDetailType {
+  attacker: Short
+  byAbility: Short
+  byItem: Short
+  damageType: Damage
+  fromIllusion: Boolean
+  fromNpc: Short
+  isPhysicalAttack: Boolean
+  isSourceMainHero: Boolean
+  isTargetMainHero: Boolean
+  target: Short
+  time: Int!
+  toIllusion: Boolean
+  toNpc: Short
+  value: Int!
+}
+
+type HeroDotaPlusLeaderboardRankTopType {
+  createdDateTime: Long
+  heroId: Short
+  level: Byte
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+}
+
+type HeroDotaPlusLeaderboardRankType {
+  createdDateTime: Long
+  heroId: Short
+  level: Byte
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+  totalActions: Long
+}
+
+type HeroDryadType {
+  heroId: Short
+  matchCountVs: Long
+  matchCountWith: Long
+  vs: [HeroStatsHeroDryadType]
+  with: [HeroStatsHeroDryadType]
+}
+
+type HeroFacetType {
+  abilityId: Short
+  facetId: Short
+  slot: Byte
+}
+
+type HeroGuideListType {
+  """Guides are auto-generated of games that are successful in a game."""
+  guides(
+    """
+    The item id to include in this query, excluding all results that do not have this item.
+    """
+    itemId: Short
+
+    """
+    The item id of the dedicated neutral item slot (7.24 and after). From game
+    versions 7.23 to 7.24, this was the BackPack3Id (the 4th backpack slot item id).
+    """
+    neutralItemId: Short
+
+    """
+    The amount of data to skip before collecting your query. This is useful for Paging.
+    """
+    skip: Int
+
+    """
+    The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+    """
+    take: Int
+  ): [HeroGuideType]
+  heroId: Short
+  matchCount: Int
+}
+
+type HeroGuideType {
+  createdDateTime: Long
+  heroId: Short
+  itemIds: [Short]
+  match: MatchType
+  matchId: Long
+  matchPlayer: MatchPlayerType
+  neutralItemIds: [Short]
+  steamAccountId: Long
+}
+
+type HeroItemBootPurchaseType {
+  activations: Long
+  activationsAverage: Decimal
+  activationsTimeAverage: Decimal
+  activationTime: Long
+  assists: Long
+  assistsAverage: Decimal
+  bracketBasicIds: RankBracketBasicEnum
+  deaths: Long
+  deathsAverage: Decimal
+  goldEarned: Long
+  goldEarnedAverage: Decimal
+  heroId: Int!
+  instance: Int!
+  itemId: Int!
+  kills: Long
+  killsAverage: Decimal
+  matchCount: Long
+  position: MatchPlayerPositionType
+  time: Long
+  timeAverage: Decimal
+  week: Int!
+  winAverage: Decimal
+  winCount: Long
+  xp: Long
+  xpAverage: Decimal
+}
+
+type HeroItemPurchaseType {
+  bracketBasicIds: RankBracketBasicEnum
+  heroId: Int!
+  instance: Int!
+  itemId: Int!
+  matchCount: Long
+  position: MatchPlayerPositionType
+  time: Long
+  week: Int!
+  winCount: Long
+  winsAverage: Decimal
+}
+
+type HeroItemStartingPurchaseType {
+  bracketBasicIds: RankBracketBasicEnum
+  heroId: Int!
+  instance: Int!
+  itemId: Int!
+  matchCount: Long
+  position: MatchPlayerPositionType
+  wasGiven: Boolean!
+  week: Int!
+  winCount: Long
+  winsAverage: Decimal
+}
+
+type HeroLaneOutcomeType {
+  bracketBasicIds: RankBracketBasicEnum
+  csCount: Long
+  drawCount: Long
+  heroId1: Int!
+  heroId2: Short!
+  lossCount: Long
+  matchCount: Long
+  matchWinCount: Long
+  position: MatchPlayerPositionType
+  stompLossCount: Long
+  stompWinCount: Long
+  week: Int!
+  winCount: Long
+}
+
+type HeroLanguageType {
+  displayName: String
+  hype: String
+  lore: String
+}
+
+type HeroMatchupType {
+  advantage: [HeroDryadType]
+  disadvantage: [HeroDryadType]
+}
+
+type HeroNeutralItemType {
+  bracketBasicIds: RankBracketBasicEnum
+  equippedMatchCount: Long
+  equippedMatchWinCount: Long
+  heroId: Int!
+  item: ItemType
+  itemId: Int
+  matchCount: Long
+  position: MatchPlayerPositionType
+  week: Int!
+  winCount: Long
+}
+
+input HeroPickBanRequestType {
+  """Only return matches after this match id. Can be used instead of Skip."""
+  after: Long
+
+  """
+  An array of award ids to include in this query, excluding all results that do
+  not include one of these awards. The player award types include MVP (1), Top
+  Core (2), and Top Support (3).
+  """
+  awardIds: [Int]
+
+  """Only return matches before this match id. Can be used instead of Skip."""
+  before: Long
+
+  """
+  An array of rank ids to include in this query, excluding all results that do
+  not include one of these ranks. The value ranges from 0-8 with 0 being unknown
+  MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+  """
+  bracketIds: [Int]
+
+  """
+  The end DateTime of the Dota match(es) to include in this query, represented in unix seconds.
+  """
+  endDateTime: Long
+
+  """
+  An array of game mode ids to include in this query, excluding all results that do not include one of these game modes.
+  """
+  gameModeIds: [Byte]
+
+  """
+  An array of game version ids to include in this query, excluding all results
+  that do not include one of these game versions.
+  """
+  gameVersionIds: [Int]
+
+  """
+  STRATZ gives 3 players in each game an award for playing well. MVP, Top Core,
+  Top Support (enum MatchPlayerAwardType). If you include a query of
+  'steamAccountId' then it will require that player to have gotten at least 1 of
+  these awards for each match result.
+  """
+  hasAward: Boolean
+
+  """
+  An array of hero ids to include in this query, excluding all results that do not include one of these heroes.
+  """
+  heroIds: [Short]
+
+  """
+  Whether STRATZ has yet parsed the data of the match or not, represented in a boolean.
+  """
+  isParsed: Boolean
+
+  """Include all matches that are party games, excluding all others."""
+  isParty: Boolean
+
+  """
+  STRATZ applys an formula to determine if a game is considered 'real'. We
+  attempt to detect AFKers, leavers, feeders, etc. 'IsStats' will return matches
+  that do not include any of these poor quality matches.
+  """
+  isStats: Boolean
+
+  """
+  An array of lane ids (enum MatchLaneType) to include in this query, excluding
+  all results that do not include one of these lanes. Roaming = 0, SafeLane = 1,
+  Midlane = 2, Offlane = 3, Jungle = 4
+  """
+  laneIds: [Int]
+
+  """
+  A league id to include in this query, excluding all results that do not have this league id.
+  """
+  leagueId: Int
+
+  """
+  An array of lobby type ids to include in this query, excluding all results that do not include one of these lobby types.
+  """
+  lobbyTypeIds: [Byte]
+
+  """An array of Dota match ids to include in this query."""
+  matchIds: [Long]
+
+  """
+  Requests matches where the match is lower than this input.  See GameVersion
+  API call for a list of patch ids. Default is null and there is no maximum.
+  """
+  maxGameVersionId: Int
+
+  """
+  Requests matches where the match is at least than this input.  See GameVersion
+  API call for a list of patch ids. Default is null and there is no minimum.
+  """
+  minGameVersionId: Int
+
+  """
+  An array of positions ids (enum MatchPlayerPositionType) to include in this
+  query, excluding all results that do not include one of these lanes.
+  """
+  positionIds: [MatchPlayerPositionType]
+
+  """
+  An array of rank ids to include in this query, excluding all results that do
+  not include one of these ranks. The value ranges from 0-80 with 0 being
+  unknown MMR and 1-80 is low to high MMR brackets. Example: 74 is Divine with 4 Stars.
+  """
+  rankIds: [Int]
+
+  """
+  An array of region ids to include in this query, excluding all results that do not include one of these regions.
+  """
+  regionIds: [Int]
+
+  """
+  An array of role ids (enum MatchPlayerRoleType) to include in this query,
+  excluding all results that do not include one of these roles. Core = 0, Light
+  Support = 1, Hard Support = 2
+  """
+  roleIds: [Int]
+
+  """
+  A series id to include in this query, excluding all results that do not have this series id.
+  """
+  seriesId: Long
+
+  """
+  The start DateTime of the Dota match(es) to include in this query, represented in unix seconds.
+  """
+  startDateTime: Long
+
+  """
+  A team id to include in this query, excluding all results that do not have this team id.
+  """
+  teamId: Int
+}
+
+type HeroPositionTimeDetailType {
+  abilityCasts: Decimal
+  ancients: Decimal
+  apm: Decimal
+  assists: Decimal
+  attackCount: Decimal
+  attackDamage: Decimal
+  bracketBasicIds: RankBracketBasicEnum
+  buybackCount: Decimal
+  campsStacked: Decimal
+  castDamage: Decimal
+  casts: Decimal
+  comeBackLost: Decimal
+  comeBackWon: Decimal
+  courierKills: Decimal
+  cs: Decimal
+  damage: Decimal
+  damageReceived: Decimal
+  deaths: Decimal
+  disableCount: Decimal
+  disableDuration: Decimal
+  dn: Decimal
+  godLike: Decimal
+  goldFed: Decimal
+  goldLost: Decimal
+  goldPerMinute: Decimal
+  healingAllies: Decimal
+  healingItemAllies: Decimal
+  healingItemSelf: Decimal
+  healingSelf: Decimal
+  heroDamage: Decimal
+  heroId: Short!
+  invisibleCount: Decimal
+  kDAAverage: Decimal
+  killContributionAverage: Decimal
+  kills: Decimal
+  level: Decimal
+  magicalDamage: Decimal
+  magicalDamageReceived: Decimal
+  magicalItemDamage: Decimal
+  matchCount: Long
+  mvp: Decimal
+  networth: Decimal
+  neutrals: Decimal
+  physicalDamage: Decimal
+  physicalDamageReceived: Decimal
+  physicalItemDamage: Decimal
+  position: MatchPlayerPositionType
+  pureDamage: Decimal
+  pureDamageReceived: Decimal
+  purgeModifiers: Decimal
+  rampage: Decimal
+  remainingMatchCount: Long
+  runeBounty: Decimal
+  runePower: Decimal
+  slowCount: Decimal
+  slowDuration: Decimal
+  stompLost: Decimal
+  stompWon: Decimal
+  stunCount: Decimal
+  stunDuration: Decimal
+  supportGold: Decimal
+  teamKills: Decimal
+  time: Int!
+  topCore: Decimal
+  topSupport: Decimal
+  towerDamage: Decimal
+  tripleKill: Decimal
+  ultraKill: Decimal
+  weakenCount: Decimal
+  weakenDuration: Decimal
+  week: Int!
+  winCount: Long
+  xp: Decimal
+  xpFed: Decimal
+}
+
+enum HeroPrimaryAttributeType {
+  STR
+  AGI
+  INT
+  ALL
+}
+
+type HeroRampageObjectType {
+  heroIds: [Short]
+  match: MatchType
+  matchId: Long
+  steamAccount: SteamAccountType
+  steamAccountId: Long
+  time: Short!
+}
+
+enum HeroRoleEnum {
+  CARRY
+  ESCAPE
+  NUKER
+  INITIATOR
+  DURABLE
+  DISABLER
+  JUNGLER
+  SUPPORT
+  PUSHER
+}
+
+type HeroRoleType {
+  level: Short
+  roleId: HeroRoleEnum
+}
+
+type HeroStatsHeroDryadType {
+  assists: Long
+  bracketBasicIds: RankBracketBasicEnum
+  cs: Long
+  deaths: Long
+  dn: Long
+  duration: Long
+  firstBloodTime: Long
+  goldEarned: Long
+  heroDamage: Long
+  heroHealing: Long
+  heroId1: Short
+  heroId2: Short
+  kills: Long
+  level: Long
+  matchCount: Long
+  networth: Long
+  synergy: Decimal
+  towerDamage: Long
+  week: Int
+  winCount: Long
+  winRateHeroId1: Decimal
+  winRateHeroId2: Decimal
+  winsAverage: Decimal
+  xp: Long
+}
+
+type HeroStatsQuery {
+  """This helps determine at what level you first level a skill. (Level 1)"""
+  abilityMaxLevel(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketBasicIds: [RankBracketBasicEnum]
+
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    heroId: Short!
+
+    """
+    An array of positions ids (enum MatchPlayerPositionType) to include in this
+    query, excluding all results that do not include one of these lanes.
+    """
+    positionIds: [MatchPlayerPositionType]
+
+    """
+    The week to include in this query, excluding all results that do not include
+    this week. The value is an epoc TimeStamp of the week of data you want.
+    Leaving null gives the current week.
+    """
+    week: Long
+  ): [HeroAbilityMaxType]
+
+  """This helps determine at what level do you max a skill."""
+  abilityMinLevel(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketBasicIds: [RankBracketBasicEnum]
+
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    heroId: Short!
+
+    """
+    An array of positions ids (enum MatchPlayerPositionType) to include in this
+    query, excluding all results that do not include one of these lanes.
+    """
+    positionIds: [MatchPlayerPositionType]
+
+    """
+    The week to include in this query, excluding all results that do not include
+    this week. The value is an epoc TimeStamp of the week of data you want.
+    Leaving null gives the current week.
+    """
+    week: Long
+  ): [HeroAbilityMinType]
+
+  """
+  This data for each day where a Hero is actually banned. This does not include
+  data in which a hero was nominated for a ban but didn't actual get banned.
+  Only data where a player actually requests a ban and its banned is shown.
+  """
+  banDay(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketBasicIds: [RankBracketBasicEnum]
+
+    """
+    The day to include in this query, excluding all results that do not include
+    this day. The value is an epoc TimeStamp of the day of data you want.
+    Leaving null gives the current day.
+    """
+    day: Int
+
+    """
+    Only used when doing matchesGroupBy endpoint.  This is how the data will be grouped and makes your return Id field.
+    """
+    groupByDay: Boolean
+
+    """
+    Only used when doing matchesGroupBy endpoint.  This is how the data will be grouped and makes your return Id field.
+    """
+    groupByRank: Boolean
+
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    heroId: Short!
+
+    """
+    The amount of data to skip before collecting your query. This is useful for Paging.
+    """
+    skip: Int
+
+    """
+    The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+    """
+    take: Int
+  ): [HeroBanType]
+  guide(
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    againstHeroId: Short
+
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    heroId: Short
+
+    """
+    Determines that the query require the results come with a player that is qualified as a Pro.
+    """
+    isPro: Boolean
+
+    """
+    The item id to include in this query, excluding all results that do not have this item.
+    """
+    itemId: Short
+
+    """
+    The item id of the dedicated neutral item slot (7.24 and after). From game
+    versions 7.23 to 7.24, this was the BackPack3Id (the 4th backpack slot item id).
+    """
+    neutralItemId: Short
+
+    """
+    An array of positions ids (enum MatchPlayerPositionType) to include in this
+    query, excluding all results that do not include one of these lanes.
+    """
+    positionId: MatchPlayerPositionType
+
+    """
+    The amount of data to skip before collecting your query. This is useful for Paging.
+    """
+    skip: Int
+
+    """
+    The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+    """
+    take: Int
+
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    withHeroId: Short
+  ): [HeroGuideListType]
+
+  """
+  This is used on the Hero page to show the comparison of skill with the
+  selected hero with other heroes.  It includes our Synergy and our Advantage
+  formulas to ensure that a hero with a high win rate isn't simply just on the
+  top of all the fields.
+  """
+  heroVsHeroMatchup(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketBasicIds: [RankBracketBasicEnum]
+
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    heroId: Short!
+
+    """Minimum amount of MatchCount required for a Duo to qualify"""
+    matchLimit: Int
+
+    """
+    The amount of data to skip before collecting your query. This is useful for Paging.
+    """
+    skip: Int
+
+    """
+    The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+    """
+    take: Int
+
+    """
+    The week to include in this query, excluding all results that do not include
+    this week. The value is an epoc TimeStamp of the week of data you want.
+    Leaving null gives the current week.
+    """
+    week: Long
+  ): HeroMatchupType
+
+  """
+  The purchase Item Components for a Hero's Boots.  Tracks things like activations or uses throughout the game.
+  """
+  itemBootPurchase(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketBasicIds: [RankBracketBasicEnum]
+
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    heroId: Short!
+
+    """
+    An array of positions ids (enum MatchPlayerPositionType) to include in this
+    query, excluding all results that do not include one of these lanes.
+    """
+    positionIds: [MatchPlayerPositionType]
+
+    """
+    The week to include in this query, excluding all results that do not include
+    this week. The value is an epoc TimeStamp of the week of data you want.
+    Leaving null gives the current week.
+    """
+    week: Long
+  ): [HeroItemBootPurchaseType]
+
+  """
+  Returns the items purchased for the selected hero. Adjusting the time adjusts
+  the purchase amount. Shows win rate by item timings.
+  """
+  itemFullPurchase(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketBasicIds: [RankBracketBasicEnum]
+
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    heroId: Short!
+
+    """Minimum amount of MatchCount required for a Duo to qualify"""
+    matchLimit: Int
+
+    """
+    Integer in minutes which determines the start of the data. For example, 10
+    would result in every event before 10:00 mark in-game Maximum input value is 75.
+    """
+    maxTime: Int
+
+    """
+    Integer in minutes which determines the start of the data. For example, 10
+    would result in every event after 10:00 mark in-game. Minimum input value is 0.
+    """
+    minTime: Int
+
+    """
+    An array of positions ids (enum MatchPlayerPositionType) to include in this
+    query, excluding all results that do not include one of these lanes.
+    """
+    positionIds: [MatchPlayerPositionType]
+
+    """
+    The week to include in this query, excluding all results that do not include
+    this week. The value is an epoc TimeStamp of the week of data you want.
+    Leaving null gives the current week.
+    """
+    week: Long
+  ): [HeroItemPurchaseType]
+
+  """The amount of times a Nutreal Item was found and won."""
+  itemNeutral(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketBasicIds: [RankBracketBasicEnum]
+
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    heroId: Short!
+
+    """
+    An array of positions ids (enum MatchPlayerPositionType) to include in this
+    query, excluding all results that do not include one of these lanes.
+    """
+    positionIds: [MatchPlayerPositionType]
+
+    """
+    The week to include in this query, excluding all results that do not include
+    this week. The value is an epoc TimeStamp of the week of data you want.
+    Leaving null gives the current week.
+    """
+    week: Long
+  ): [HeroNeutralItemType]
+
+  """
+  This snapshots all items in the inventory of a hero at -00:30.   It tracks if an item was given or purchased.
+  """
+  itemStartingPurchase(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketBasicIds: [RankBracketBasicEnum]
+
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    heroId: Short!
+
+    """
+    An array of positions ids (enum MatchPlayerPositionType) to include in this
+    query, excluding all results that do not include one of these lanes.
+    """
+    positionIds: [MatchPlayerPositionType]
+
+    """
+    The week to include in this query, excluding all results that do not include
+    this week. The value is an epoc TimeStamp of the week of data you want.
+    Leaving null gives the current week.
+    """
+    week: Long
+  ): [HeroItemStartingPurchaseType]
+
+  """
+  Using out formula for determining the outcome of lane, the overall success of that hero in that role.
+  """
+  laneOutcome(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketBasicIds: [RankBracketBasicEnum]
+
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    heroId: Short
+
+    """
+    The lane outcomes are split into with heroes and against. Send false if you
+    want lane matchups against the heroid. Send true if you want friendly.
+    """
+    isWith: Boolean!
+
+    """
+    An array of positions ids (enum MatchPlayerPositionType) to include in this
+    query, excluding all results that do not include one of these lanes.
+    """
+    positionIds: [MatchPlayerPositionType]
+
+    """
+    The week to include in this query, excluding all results that do not include
+    this week. The value is an epoc TimeStamp of the week of data you want.
+    Leaving null gives the current week.
+    """
+    week: Long
+  ): [HeroLaneOutcomeType]
+
+  """
+  Returns back a list of the hero matchups, showing how that hero's win rate is affected with or against other heroes.
+  """
+  matchUp(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketBasicIds: [RankBracketBasicEnum]
+
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    heroId: Short
+
+    """
+    An array of hero ids to include in this query, excluding all results that do not include one of these heroes.
+    """
+    heroIds: [Short]
+
+    """Minimum amount of MatchCount required for a Duo to qualify"""
+    matchLimit: Int
+
+    """
+    Id representing how to order dryads and triads. Synergy is STRATZ formula to
+    help determine the best outcome of wins and picks in one. Accepted Inputs :
+    Synergy = 0, Pick = 1, Win = 2, Loss = 3, Disadvantage = 4, Advantage = 5
+    """
+    orderBy: Byte
+
+    """
+    The amount of data to skip before collecting your query. This is useful for Paging.
+    """
+    skip: Int
+
+    """
+    The amount to have returned in your query. The maximum of this is always dynamic. Limit : 
+    """
+    take: Int
+
+    """
+    The week to include in this query, excluding all results that do not include
+    this week. The value is an epoc TimeStamp of the week of data you want.
+    Leaving null gives the current week.
+    """
+    week: Long
+  ): [HeroDryadType]
+  rampages(request: FilterHeroRampageType!): [HeroRampageObjectType]
+
+  """Detailed output of data per minute for each hero."""
+  stats(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketBasicIds: [RankBracketBasicEnum]
+    groupByBracket: Boolean
+    groupByPosition: Boolean
+    groupByTime: Boolean
+
+    """
+    An array of hero ids to include in this query, excluding all results that do not include one of these heroes.
+    """
+    heroIds: [Short]
+
+    """
+    Integer in minutes which determines the start of the data. For example, 10
+    would result in every event before 10:00 mark in-game Maximum input value is 75.
+    """
+    maxTime: Int
+
+    """
+    Integer in minutes which determines the start of the data. For example, 10
+    would result in every event after 10:00 mark in-game. Minimum input value is 0.
+    """
+    minTime: Int
+
+    """
+    An array of positions ids (enum MatchPlayerPositionType) to include in this
+    query, excluding all results that do not include one of these lanes.
+    """
+    positionIds: [MatchPlayerPositionType]
+
+    """
+    The week to include in this query, excluding all results that do not include
+    this week. The value is an epoc TimeStamp of the week of data you want.
+    Leaving null gives the current week.
+    """
+    week: Long
+  ): [HeroPositionTimeDetailType]
+
+  """
+  This is used on the Hero page to show the comparison of all Hero Talents with the selected hero.
+  """
+  talent(
+    """
+    An array of rank ids to include in this query, excluding all results that do
+    not include one of these ranks. The value ranges from 0-8 with 0 being
+    unknown MMR and 1-8 is low to high MMR brackets. Example 7 is Divine.
+    """
+    bracketBasicIds: [RankBracketBasicEnum]
+
+    """
+    The hero id to include in this query, excluding all results that do not include this hero.
+    """
+    heroId: Short!
+
+    """
+    An array of positions ids (enum MatchPlayerPositionType) to include in this
+    query, excluding all results that do not include one of these lanes.
+    """
+    positionIds: [MatchPlayerPositionType]
+
+    """
+    The week to include in this query, excluding all results that do not include
+    this week. The value is an epoc TimeStamp of the week of data you want.
+    Leaving null gives the current week.
+    """
+    week: Long
+  ): [HeroAbilityTalentType]
